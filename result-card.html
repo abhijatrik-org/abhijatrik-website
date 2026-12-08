@@ -49,12 +49,12 @@
 
         .top-accent-bar {
             height: 4px;
-            background: linear-gradient(90deg, #0f294a 0%, #15803d 55%, #d97706 100%);
+            background: linear-gradient(90deg, #0f294a 0%, #15803d 100%);
         }
 
         /* Compact Horizontal Header */
         .card-header {
-            background: linear-gradient(135deg, #0f294a 0%, #163a63 60%, #14532d 100%);
+            background: linear-gradient(135deg, #0f294a 0%, #163a63 58%, #14532d 100%);
             color: #ffffff;
             padding: 11px 14px;
             display: flex;
@@ -63,13 +63,13 @@
         }
 
         .logo-frame {
-            width: 50px;
-            height: 50px;
+            width: 52px;
+            height: 52px;
             flex-shrink: 0;
             border-radius: 50%;
             background: #ffffff;
             padding: 2.5px;
-            border: 2px solid #fde68a;
+            border: 2px solid #bbf7d0;
             box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
         }
 
@@ -95,14 +95,15 @@
 
         .exam-line {
             margin: 2px 0 0 0;
-            font-size: 12.5px;
-            color: #f1f5f9;
+            font-size: 14.5px;
+            font-weight: bold;
+            color: #ffffff;
         }
 
         .location-line {
-            margin: 1px 0 3px 0;
-            font-size: 12px;
-            color: #bbf7d0;
+            margin: 1px 0 4px 0;
+            font-size: 11.5px;
+            color: #cbd5e1;
         }
 
         .doc-pill {
@@ -112,21 +113,21 @@
             background: rgba(255, 255, 255, 0.16);
             font-size: 11px;
             font-weight: bold;
-            color: #fef08a;
+            color: #dcfce7;
         }
 
         .congrats-banner {
-            background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 50%, #f0fdf4 100%);
-            border-bottom: 1px solid #fde68a;
+            background: linear-gradient(90deg, #eff6ff 0%, #f0fdf4 100%);
+            border-bottom: 1px solid #bbf7d0;
             padding: 6px 10px;
             text-align: center;
-            color: #78350f;
+            color: #0f294a;
             font-size: 12.5px;
             font-weight: bold;
         }
 
         .congrats-banner i {
-            color: #d97706;
+            color: #15803d;
             margin-right: 4px;
         }
 
@@ -204,25 +205,26 @@
         }
 
         .scholarship-tag.talentpool {
-            background: #d97706;
+            background: #0f294a;
             color: #ffffff;
         }
 
         .scholarship-tag.special {
-            background: #1d4ed8;
+            background: #166534;
             color: #ffffff;
         }
 
-        /* Enhanced Congratulatory Wish Box */
+        /* Enhanced Congratulatory Wish Box (Navy & Green Theme) */
         .wish-box {
             position: relative;
             z-index: 1;
             margin-top: 8px;
             padding: 8px 11px;
             border-radius: 10px;
-            background: linear-gradient(135deg, #fffbeb 0%, #fef9c3 48%, #f0fdf4 100%);
-            border: 1px solid #f59e0b;
-            box-shadow: 0 3px 10px rgba(217, 119, 6, 0.08);
+            background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+            border: 1px solid #86efac;
+            border-left: 4px solid #0f294a;
+            box-shadow: 0 3px 10px rgba(15, 41, 74, 0.06);
             text-align: center;
         }
 
@@ -230,7 +232,7 @@
             display: inline-block;
             font-size: 12.5px;
             font-weight: bold;
-            color: #92400e;
+            color: #0f294a;
             margin-bottom: 1px;
         }
 
@@ -372,7 +374,7 @@
     <script>
         function triggerCelebrationEffects() {
             if (typeof confetti !== "function") return;
-            const colors = ["#15803d", "#0f294a", "#f59e0b", "#16a34a", "#eab308"];
+            const colors = ["#15803d", "#0f294a", "#16a34a", "#1d4ed8", "#86efac"];
             confetti({
                 particleCount: 70,
                 spread: 70,
