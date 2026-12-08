@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ফলাফল - ৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ | অভিযাত্রিক সমাজকল্যাণ সংস্থা</title>
+    <link href="https://fonts.googleapis.com/css2?family=SolaimanLipi&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 18px;
+            color: #0f172a;
+        }
+        .result-box {
+            max-width: 650px;
+            margin: 25px auto;
+            background: #ffffff;
+            padding: 26px;
+            border-radius: 12px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid #2e7d32;
+        }
+        .header-title {
+            text-align: center;
+            margin-bottom: 22px;
+            border-bottom: 1.5px solid #e2e8f0;
+            padding-bottom: 14px;
+        }
+        .header-title img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid #2e7d32;
+            object-fit: contain;
+            margin-bottom: 6px;
+        }
+        .header-title h1 {
+            margin: 0;
+            color: #b30000;
+            font-size: 22px;
+        }
+        .header-title h2 {
+            margin: 4px 0;
+            color: #003366;
+            font-size: 18px;
+        }
+        .header-title p {
+            margin: 0;
+            color: #475569;
+            font-size: 13.5px;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 15px;
+            color: #1e293b;
+        }
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            outline: none;
+            background: #ffffff;
+        }
+        .form-group select:focus,
+        .form-group input:focus {
+            border-color: #2e7d32;
+        }
+        .search-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #2e7d32;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            margin-top: 6px;
+        }
+        .search-btn:hover {
+            background-color: #1b5e20;
+        }
+        .error-msg {
+            margin-top: 16px;
+            padding: 12px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        .result-card {
+            margin-top: 22px;
+            border: 2px solid #2e7d32;
+            border-radius: 10px;
+            overflow: hidden;
+            display: none;
+        }
+        .result-card-header {
+            background: #003366;
+            color: #ffffff;
+            padding: 12px 16px;
+            font-weight: bold;
+            font-size: 17px;
+            text-align: center;
+        }
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+        .result-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .result-table td:first-child {
+            font-weight: bold;
+            width: 38%;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .badge-scholarship {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .congrats-note {
+            background: #f0fdf4;
+            color: #166534;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .back-home {
+            text-align: center;
+            margin-top: 18px;
+        }
+        .back-home a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="result-box">
+        <div class="header-title">
+            <img src="logo.jpg.jpeg" alt="Logo" onerror="this.style.display='none'">
+            <h1>অভিযাত্রিক সমাজকল্যাণ সংস্থা</h1>
+            <h2>৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ — ফলাফল</h2>
+            <p>শ্রেণি ও বৃত্তি রোল নম্বর দিয়ে ফলাফল অনুসন্ধান করুন</p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); findResult();">
+            <div class="form-group">
+                <label for="classSelect">শ্রেণি নির্বাচন করুন:</label>
+                <select id="classSelect">
+                    <option value="">-- শ্রেণি সিলেক্ট করুন --</option>
+                    <option value="৪র্থ">৪র্থ শ্রেণি</option>
+                    <option value="৫ম">৫ম শ্রেণি</option>
+                    <option value="৬ষ্ঠ">৬ষ্ঠ শ্রেণি</option>
+                    <option value="৭ম">৭ম শ্রেণি</option>
+                    <option value="৮ম">৮ম শ্রেণি</option>
+                    <option value="৯ম">৯ম শ্রেণি</option>
+                    <option value="১০ম">১০ম শ্রেণি</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="rollInput">বৃত্তি রোল নম্বর লিখুন:</label>
+                <input type="text" id="rollInput" placeholder="যেমন: 4001">
+            </div>
+
+            <button type="submit" class="search-btn">
+                <i class="fas fa-search"></i> ফলাফল দেখুন
+            </button>
+        </form>
+
+        <div class="error-msg" id="errorMsg"></div>
+
+        <div class="result-card" id="resultCard">
+            <div class="result-card-header">বৃত্তি ফলাফল বিবরণী</div>
+            <table class="result-table">
+                <tr>
+                    <td>শিক্ষার্থীর নাম</td>
+                    <td id="outName"></td>
+                </tr>
+                <tr>
+                    <td>বৃত্তি রোল</td>
+                    <td id="outRoll"></td>
+                </tr>
+                <tr>
+                    <td>শ্রেণি</td>
+                    <td id="outClass"></td>
+                </tr>
+                <tr>
+                    <td>প্রতিষ্ঠানের নাম</td>
+                    <td id="outSchool"></td>
+                </tr>
+                <tr>
+                    <td>বৃত্তির ধরন</td>
+                    <td><span class="badge-scholarship" id="outScholarship"></span></td>
+                </tr>
+                <tr id="marksRow" style="display: none;">
+                    <td>প্রাপ্ত নম্বর</td>
+                    <td id="outMarks"></td>
+                </tr>
+            </table>
+            <div class="congrats-note">
+                অভিনন্দন! অভিযাত্রিক সমাজকল্যাণ সংস্থার পক্ষ থেকে আন্তরিক শুভেচ্ছা।
+            </div>
+        </div>
+
+        <div class="back-home">
+            <a href="index.html"><i class="fas fa-arrow-left"></i> হোমপেজে ফিরে যান</a>
+        </div>
+    </div>
+
+    <script>
+        const RESULT_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQdxGwjuuEqqQTu_APccsIUApDotrtBxwxQIYFHiXRedulxv0sN5YMLi1rij23cA8ER77cXXqICDeEm/pub?output=csv";
+        let resultRows = [];
+        let loaded = false;
+
+        window.onload = function () {
+            Papa.parse(RESULT_CSV_URL, {
+                download: true,
+                header: true,
+                skipEmptyLines: true,
+                complete: function (res) {
+                    resultRows = res.data || [];
+                    loaded = true;
+                },
+                error: function (err) {
+                    console.error("Result CSV error:", err);
+                }
+            });
+        };
+
+        function getVal(row, possibleCols) {
+            for (const target of possibleCols) {
+                for (const key in row) {
+                    if (key.trim().toLowerCase() === target.toLowerCase()) {
+                        const val = (row[key] ?? "").toString().trim();
+                        if (val) return val;
+                    }
+                }
+            }
+            return "";
+        }
+
+        function normalizeDigits(str) {
+            const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+            return str.replace(/[০-৯]/g, d => bn.indexOf(d)).trim();
+        }
+
+        function normalizeClass(val) {
+            const v = normalizeDigits(val).toLowerCase().replace(/শ্রেণি|শ্রেণী|class/gi, "").trim();
+            if (v === "4" || v.includes("চতুর্থ") || v.includes("four") || v.startsWith("4")) return "4";
+            if (v === "5" || v.includes("পঞ্চম") || v.includes("five") || v.startsWith("5")) return "5";
+            if (v === "6" || v.includes("ষষ্ঠ") || v.includes("six") || v.startsWith("6")) return "6";
+            if (v === "7" || v.includes("সপ্তম") || v.includes("seven") || v.startsWith("7")) return "7";
+            if (v === "8" || v.includes("অষ্টম") || v.includes("eight") || v.startsWith("8")) return "8";
+            if (v === "9" || v.includes("নবম") || v.includes("nine") || v.startsWith("9")) return "9";
+            if (v === "10" || v.includes("দশম") || v.includes("ten") || v.startsWith("10")) return "10";
+            return v;
+        }
+
+        function findResult() {
+            const selectedClass = document.getElementById("classSelect").value.trim();
+            const rollQuery = normalizeDigits(document.getElementById("rollInput").value);
+            const errorMsg = document.getElementById("errorMsg");
+            const resultCard = document.getElementById("resultCard");
+            const marksRow = document.getElementById("marksRow");
+
+            errorMsg.style.display = "none";
+            resultCard.style.display = "none";
+            marksRow.style.display = "none";
+
+            if (!selectedClass) {
+                errorMsg.innerText = "দয়া করে শ্রেণি নির্বাচন করুন।";
+                errorMsg.style.display = "block";
+                return;
+            }
+            if (!rollQuery) {
+                errorMsg.innerText = "দয়া করে বৃত্তি রোল নম্বর লিখুন।";
+                errorMsg.style.display = "block";
+                return;
+            }
+            if (!loaded && resultRows.length === 0) {
+                errorMsg.innerText = "তথ্য লোড হচ্ছে... কয়েক সেকেন্ড পর আবার চেষ্টা করুন।";
+                errorMsg.style.display = "block";
+                return;
+            }
+
+            const targetClassNorm = normalizeClass(selectedClass);
+            const match = resultRows.find(r => {
+                const rowRoll = normalizeDigits(getVal(r, ["Roll", "বৃত্তি রোল", "রোল"]));
+                const rowClassNorm = normalizeClass(getVal(r, ["Class", "শ্রেণি", "শ্রেণী"]));
+                return rowRoll === rollQuery && rowClassNorm === targetClassNorm;
+            });
+
+            if (!match) {
+                errorMsg.innerText = "দুঃখিত! এই শ্রেণি ও বৃত্তি রোলে কোনো বৃত্তিপ্রাপ্ত ফলাফল পাওয়া যায়নি।";
+                errorMsg.style.display = "block";
+                return;
+            }
+
+            document.getElementById("outName").innerText = getVal(match, ["Name", "শিক্ষার্থীর নাম", "নাম"]) || "----";
+            document.getElementById("outRoll").innerText = getVal(match, ["Roll", "বৃত্তি রোল", "রোল"]) || rollQuery;
+            document.getElementById("outClass").innerText = getVal(match, ["Class", "শ্রেণি", "শ্রেণী"]) || selectedClass;
+            document.getElementById("outSchool").innerText = getVal(match, ["School", "প্রতিষ্ঠানের নাম", "প্রতিষ্ঠান"]) || "----";
+            document.getElementById("outScholarship").innerText = getVal(match, ["Scholarship", "Grade", "Type", "বৃত্তির ধরন", "ফলাফল", "Status"]) || "বৃত্তিপ্রাপ্ত";
+
+            const marks = getVal(match, ["Marks", "Total Marks", "প্রাপ্ত নম্বর", "নম্বর"]);
+            if (marks) {
+                document.getElementById("outMarks").innerText = marks;
+                marksRow.style.display = "table-row";
+            }
+
+            resultCard.style.display = "block";
+        }
+    </script>
+</body>
+</html>
