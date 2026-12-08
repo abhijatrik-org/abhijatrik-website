@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>বৃত্তি ফলাফল কার্ড - ৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬</title>
+    <title>বৃত্তি ফলাফল কার্ড - ৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ | অভিযাত্রিক সমাজকল্যাণ সংস্থা</title>
     <link href="https://fonts.googleapis.com/css2?family=SolaimanLipi&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -13,184 +13,316 @@
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
+
         body {
             font-family: 'SolaimanLipi', Arial, sans-serif;
-            background: linear-gradient(135deg, #e8f5e9 0%, #f1f5f9 50%, #e3f2fd 100%);
+            background-color: #eef2f6;
+            background-image:
+                radial-gradient(circle at 12% 15%, rgba(21, 128, 61, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 88% 85%, rgba(15, 41, 74, 0.09) 0%, transparent 42%),
+                linear-gradient(#e2e8f0 1px, transparent 1px),
+                linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
             min-height: 100vh;
             margin: 0;
-            padding: 20px;
+            padding: 24px 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #0f172a;
         }
+
         .card-shell {
             width: 100%;
-            max-width: 620px;
+            max-width: 640px;
             background: #ffffff;
-            border-radius: 16px;
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 14px 36px rgba(0, 51, 102, 0.14);
-            border: 2.5px solid #2e7d32;
-            animation: cardPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            box-shadow: 0 20px 45px rgba(15, 41, 74, 0.14);
+            border: 1.5px solid #cbd5e1;
+            position: relative;
+            animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        @keyframes cardPopIn {
+
+        @keyframes cardReveal {
             0% {
                 opacity: 0;
-                transform: translateY(28px) scale(0.95);
+                transform: translateY(24px) scale(0.97);
             }
             100% {
                 opacity: 1;
                 transform: translateY(0) scale(1);
             }
         }
-        .card-banner {
-            background: linear-gradient(135deg, #003366, #1b5e20);
-            color: #ffffff;
-            padding: 22px 20px;
-            text-align: center;
+
+        .top-accent-bar {
+            height: 6px;
+            background: linear-gradient(90deg, #0f294a 0%, #15803d 55%, #d97706 100%);
         }
-        .logo-ring {
-            width: 76px;
-            height: 76px;
-            margin: 0 auto 10px auto;
+
+        .card-header {
+            background: linear-gradient(145deg, #0f294a 0%, #163a63 65%, #14532d 100%);
+            color: #ffffff;
+            padding: 24px 22px 20px 22px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo-frame {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 12px auto;
             border-radius: 50%;
             background: #ffffff;
             padding: 4px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-            animation: logoBounce 0.9s ease 0.2s both;
+            border: 3px solid #fde68a;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            animation: badgePop 0.8s ease 0.15s both;
         }
-        @keyframes logoBounce {
-            0% { transform: scale(0.5); opacity: 0; }
-            65% { transform: scale(1.08); opacity: 1; }
+
+        @keyframes badgePop {
+            0% { transform: scale(0.6); opacity: 0; }
+            70% { transform: scale(1.06); opacity: 1; }
             100% { transform: scale(1); opacity: 1; }
         }
-        .logo-ring img {
+
+        .logo-frame img {
             width: 100%;
             height: 100%;
             object-fit: contain;
             border-radius: 50%;
         }
-        .card-banner h1 {
+
+        .org-name {
             margin: 0;
-            font-size: 22px;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 0.2px;
             color: #ffffff;
         }
-        .card-banner p {
-            margin: 4px 0 0 0;
-            font-size: 14px;
-            color: #dcfce7;
+
+        .exam-subtitle {
+            margin: 5px 0 0 0;
+            font-size: 14.5px;
+            color: #e2e8f0;
         }
-        .congrats-strip {
-            background: #fef9c3;
-            color: #854d0e;
-            border-bottom: 1.5px solid #fde047;
-            padding: 10px 16px;
-            text-align: center;
+
+        .doc-pill {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            font-size: 13px;
             font-weight: bold;
+            color: #fef08a;
+        }
+
+        .congrats-banner {
+            background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 50%, #f0fdf4 100%);
+            border-bottom: 1px solid #fde68a;
+            padding: 12px 18px;
+            text-align: center;
+            color: #78350f;
             font-size: 15px;
-            animation: pulseGlow 1.6s ease-in-out 2;
+            font-weight: bold;
+            animation: softHighlight 1.8s ease-in-out 2;
         }
-        @keyframes pulseGlow {
-            0%, 100% { background-color: #fef9c3; }
-            50% { background-color: #fef08a; }
+
+        @keyframes softHighlight {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.04); }
         }
-        .card-body {
-            padding: 20px;
+
+        .congrats-banner i {
+            color: #d97706;
+            margin-right: 6px;
         }
-        .info-table {
+
+        .card-content {
+            padding: 22px;
+            position: relative;
+        }
+
+        .card-content::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('logo.jpg.jpeg') no-repeat center center;
+            background-size: 230px;
+            opacity: 0.04;
+            pointer-events: none;
+        }
+
+        .details-card {
+            position: relative;
+            z-index: 1;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.94);
+        }
+
+        .details-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 15px;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            overflow: hidden;
+            font-size: 15.5px;
         }
-        .info-table td {
-            padding: 11px 14px;
+
+        .details-table tr {
             border-bottom: 1px solid #e2e8f0;
         }
-        .info-table tr:last-child td {
+
+        .details-table tr:last-child {
             border-bottom: none;
         }
-        .info-table td:first-child {
+
+        .details-table td {
+            padding: 12px 16px;
+            vertical-align: middle;
+        }
+
+        .details-table td:first-child {
             width: 38%;
-            font-weight: bold;
             background: #f8fafc;
-            color: #1e293b;
-        }
-        .info-table td:last-child {
+            color: #334155;
             font-weight: bold;
-            color: #0f172a;
+            border-right: 1px solid #e2e8f0;
         }
-        .scholarship-badge {
-            display: inline-block;
-            background: #dcfce7;
-            color: #166534;
-            border: 1.5px solid #4ade80;
-            padding: 4px 14px;
+
+        .details-table td:last-child {
+            color: #0f172a;
+            font-weight: bold;
+        }
+
+        .scholarship-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 15px;
             border-radius: 999px;
             font-size: 15px;
             font-weight: bold;
+            background: #dcfce7;
+            color: #14532d;
+            border: 1.5px solid #22c55e;
         }
-        .blessing-box {
+
+        .scholarship-tag.talentpool {
+            background: #fef3c7;
+            color: #78350f;
+            border-color: #f59e0b;
+        }
+
+        .scholarship-tag.special {
+            background: #dbeafe;
+            color: #1e3a8a;
+            border-color: #3b82f6;
+        }
+
+        .wish-box {
+            position: relative;
+            z-index: 1;
             margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 12px;
             background: #f0fdf4;
-            border: 1.5px dashed #2e7d32;
-            border-radius: 10px;
-            padding: 12px 14px;
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid #15803d;
             text-align: center;
-            color: #166534;
-            font-weight: bold;
-            font-size: 14.5px;
         }
-        .action-btns {
+
+        .wish-title {
+            font-size: 15.5px;
+            font-weight: bold;
+            color: #14532d;
+            margin: 0 0 4px 0;
+        }
+
+        .wish-sub {
+            font-size: 13.5px;
+            color: #334155;
+            margin: 0;
+        }
+
+        .card-footer-note {
+            position: relative;
+            z-index: 1;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            color: #64748b;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-bar {
+            position: relative;
+            z-index: 1;
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-top: 20px;
+            margin-top: 18px;
         }
-        .btn {
+
+        .action-btn {
             flex: 1;
             min-width: 140px;
             padding: 11px 14px;
-            border-radius: 8px;
-            text-align: center;
-            text-decoration: none;
-            font-weight: bold;
+            border-radius: 9px;
             font-size: 14.5px;
+            font-weight: bold;
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            text-decoration: none;
+            text-align: center;
             cursor: pointer;
             border: none;
-            font-family: 'SolaimanLipi', Arial, sans-serif;
+            transition: transform 0.15s ease, opacity 0.15s ease;
         }
-        .btn-green {
-            background: #2e7d32;
+
+        .action-btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.96;
+        }
+
+        .btn-primary-green {
+            background: #15803d;
             color: #ffffff;
         }
-        .btn-navy {
-            background: #003366;
+
+        .btn-primary-navy {
+            background: #0f294a;
             color: #ffffff;
         }
-        .btn-outline {
+
+        .btn-secondary-light {
             background: #ffffff;
-            color: #0f172a;
-            border: 1.5px solid #cbd5e1;
+            color: #0f294a;
+            border: 1.5px solid #94a3b8;
         }
-        .empty-state {
+
+        .empty-box {
             text-align: center;
-            padding: 24px 10px;
+            padding: 28px 14px;
         }
+
         @media print {
             body {
-                background: #ffffff;
+                background: #ffffff !important;
                 padding: 0;
             }
             .card-shell {
                 box-shadow: none;
                 max-width: 100%;
+                border-radius: 10px;
                 animation: none;
             }
-            .action-btns {
+            .action-bar {
                 display: none !important;
             }
         }
@@ -199,91 +331,130 @@
 <body>
 
     <div class="card-shell" id="cardShell">
-        <div class="card-banner">
-            <div class="logo-ring">
+        <div class="top-accent-bar"></div>
+
+        <div class="card-header">
+            <div class="logo-frame">
                 <img src="logo.jpg.jpeg" alt="অভিযাত্রিক সমাজকল্যাণ সংস্থা লোগো" onerror="this.style.display='none'">
             </div>
-            <h1>অভিযাত্রিক সমাজকল্যাণ সংস্থা</h1>
-            <p>৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ • বৃত্তি ফলাফল কার্ড</p>
+            <h1 class="org-name">অভিযাত্রিক সমাজকল্যাণ সংস্থা</h1>
+            <p class="exam-subtitle">৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ • ফতেপুর, গোয়াইনঘাট, সিলেট</p>
+            <div class="doc-pill"><i class="fas fa-graduation-cap"></i> বৃত্তি ফলাফল বিবরণী</div>
         </div>
 
-        <div class="congrats-strip" id="congratsStrip">
-            <i class="fas fa-award"></i> অভিনন্দন! আপনি ৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬-এ বৃত্তির জন্য মনোনীত হয়েছেন।
+        <div class="congrats-banner" id="congratsBanner">
+            <i class="fas fa-award"></i> আন্তরিক অভিনন্দন! আপনি ৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬-এ বৃত্তিপ্রাপ্ত হয়েছেন।
         </div>
 
-        <div class="card-body" id="cardBody">
-            <table class="info-table" id="resultTable">
-                <tr>
-                    <td>শিক্ষার্থীর নাম</td>
-                    <td id="cName">----</td>
-                </tr>
-                <tr>
-                    <td>বৃত্তি রোল</td>
-                    <td id="cRoll">----</td>
-                </tr>
-                <tr>
-                    <td>শ্রেণি</td>
-                    <td id="cClass">----</td>
-                </tr>
-                <tr>
-                    <td>প্রতিষ্ঠানের নাম</td>
-                    <td id="cSchool">----</td>
-                </tr>
-                <tr>
-                    <td>বৃত্তির ধরন</td>
-                    <td><span class="scholarship-badge" id="cScholarship">----</span></td>
-                </tr>
-                <tr id="cMarksRow" style="display: none;">
-                    <td>প্রাপ্ত নম্বর</td>
-                    <td id="cMarks">----</td>
-                </tr>
-            </table>
-
-            <div class="blessing-box">
-                শুভেচ্ছা ও অভিনন্দন! আপনার উজ্জ্বল ভবিষ্যৎ ও সাফল্য কামনা করছি।
+        <div class="card-content" id="cardContent">
+            <div class="details-card">
+                <table class="details-table">
+                    <tr>
+                        <td>শিক্ষার্থীর নাম</td>
+                        <td id="cName">----</td>
+                    </tr>
+                    <tr>
+                        <td>বৃত্তি রোল নম্বর</td>
+                        <td id="cRoll">----</td>
+                    </tr>
+                    <tr>
+                        <td>শ্রেণি</td>
+                        <td id="cClass">----</td>
+                    </tr>
+                    <tr>
+                        <td>প্রতিষ্ঠানের নাম</td>
+                        <td id="cSchool">----</td>
+                    </tr>
+                    <tr>
+                        <td>বৃত্তির ধরন</td>
+                        <td>
+                            <span class="scholarship-tag" id="cScholarship">
+                                <i class="fas fa-medal"></i> <span id="cScholarshipText">----</span>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr id="cMarksRow" style="display: none;">
+                        <td>প্রাপ্ত নম্বর</td>
+                        <td id="cMarks">----</td>
+                    </tr>
+                </table>
             </div>
 
-            <div class="action-btns">
-                <a href="result.html" class="btn btn-outline"><i class="fas fa-search"></i> অন্য রোল খুঁজুন</a>
-                <button onclick="window.print()" class="btn btn-navy"><i class="fas fa-print"></i> প্রিন্ট করুন</button>
-                <a href="index.html" class="btn btn-green"><i class="fas fa-home"></i> হোমপেজ</a>
+            <div class="wish-box">
+                <p class="wish-title">শুভেচ্ছা ও অভিনন্দন!</p>
+                <p class="wish-sub">তোমার মেধা, পরিশ্রম ও সাফল্যে আমরা গর্বিত। আগামীর শিক্ষাজীবন আরও আলোকিত ও সমৃদ্ধ হোক।</p>
+            </div>
+
+            <div class="card-footer-note">
+                <span><i class="fas fa-shield-alt"></i> মেধাবৃত্তি পরীক্ষা বাস্তবায়ন কমিটি</span>
+                <span>অভিযাত্রিক সমাজকল্যাণ সংস্থা</span>
+            </div>
+
+            <div class="action-bar">
+                <a href="result.html" class="action-btn btn-secondary-light"><i class="fas fa-search"></i> অন্য রোল খুঁজুন</a>
+                <button onclick="window.print()" class="action-btn btn-primary-navy"><i class="fas fa-print"></i> প্রিন্ট / সেভ</button>
+                <a href="index.html" class="action-btn btn-primary-green"><i class="fas fa-home"></i> হোমপেজ</a>
             </div>
         </div>
     </div>
 
     <script>
-        function launchCelebration() {
+        function triggerCelebrationEffects() {
             if (typeof confetti !== "function") return;
+
+            const colors = ["#15803d", "#0f294a", "#f59e0b", "#16a34a", "#eab308"];
+
             confetti({
-                particleCount: 80,
+                particleCount: 75,
                 spread: 75,
-                origin: { y: 0.55 }
+                origin: { y: 0.52 },
+                colors: colors
             });
+
             setTimeout(() => {
                 confetti({
-                    particleCount: 55,
+                    particleCount: 45,
                     angle: 60,
-                    spread: 60,
-                    origin: { x: 0.1, y: 0.65 }
+                    spread: 55,
+                    origin: { x: 0.12, y: 0.65 },
+                    colors: colors
                 });
                 confetti({
-                    particleCount: 55,
+                    particleCount: 45,
                     angle: 120,
-                    spread: 60,
-                    origin: { x: 0.9, y: 0.65 }
+                    spread: 55,
+                    origin: { x: 0.88, y: 0.65 },
+                    colors: colors
                 });
-            }, 350);
+            }, 320);
+        }
+
+        function applyScholarshipStyle(typeText) {
+            const badge = document.getElementById("cScholarship");
+            const textEl = document.getElementById("cScholarshipText");
+            const lower = (typeText || "").toLowerCase();
+
+            textEl.innerText = typeText || "বৃত্তিপ্রাপ্ত";
+            badge.classList.remove("talentpool", "special");
+
+            if (lower.includes("talent") || lower.includes("ট্যালেন্ট") || lower.includes("টেলেন্ট")) {
+                badge.classList.add("talentpool");
+            } else if (lower.includes("special") || lower.includes("বিশেষ")) {
+                badge.classList.add("special");
+            }
         }
 
         window.onload = function () {
             const raw = sessionStorage.getItem("selectedScholarshipResult");
             if (!raw) {
-                document.getElementById("congratsStrip").style.display = "none";
-                document.getElementById("cardBody").innerHTML = `
-                    <div class="empty-state">
-                        <p style="font-size:16px; font-weight:bold; color:#b91c1c;">কোনো ফলাফল তথ্য পাওয়া যায়নি।</p>
-                        <div class="action-btns">
-                            <a href="result.html" class="btn btn-green"><i class="fas fa-search"></i> ফলাফল খুঁজুন</a>
+                document.getElementById("congratsBanner").style.display = "none";
+                document.getElementById("cardContent").innerHTML = `
+                    <div class="empty-box">
+                        <p style="font-size:16px; font-weight:bold; color:#b91c1c; margin-bottom:16px;">
+                            কোনো ফলাফল তথ্য পাওয়া যায়নি। অনুগ্রহ করে শ্রেণি ও রোল দিয়ে আবার অনুসন্ধান করুন।
+                        </p>
+                        <div class="action-bar">
+                            <a href="result.html" class="action-btn btn-primary-green"><i class="fas fa-search"></i> ফলাফল খুঁজুন</a>
                         </div>
                     </div>
                 `;
@@ -295,14 +466,14 @@
             document.getElementById("cRoll").innerText = data.roll || "----";
             document.getElementById("cClass").innerText = data.cls || "----";
             document.getElementById("cSchool").innerText = data.school || "----";
-            document.getElementById("cScholarship").innerText = data.scholarship || "বৃত্তিপ্রাপ্ত";
+            applyScholarshipStyle(data.scholarship);
 
             if (data.marks) {
                 document.getElementById("cMarks").innerText = data.marks;
                 document.getElementById("cMarksRow").style.display = "table-row";
             }
 
-            launchCelebration();
+            triggerCelebrationEffects();
         };
     </script>
 </body>
