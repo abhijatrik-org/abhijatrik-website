@@ -19,14 +19,12 @@
             background-color: #eef2f6;
             background-image:
                 radial-gradient(circle at 12% 15%, rgba(21, 128, 61, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 88% 85%, rgba(15, 41, 74, 0.09) 0%, transparent 42%),
-                linear-gradient(#e2e8f0 1px, transparent 1px),
-                linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+                radial-gradient(circle at 88% 85%, rgba(15, 41, 74, 0.09) 0%, transparent 42%);
             min-height: 100vh;
             margin: 0;
-            padding: 24px 14px;
+            padding: 12px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             color: #0f172a;
@@ -34,56 +32,45 @@
 
         .card-shell {
             width: 100%;
-            max-width: 640px;
+            max-width: 500px;
             background: #ffffff;
-            border-radius: 18px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 20px 45px rgba(15, 41, 74, 0.14);
-            border: 1.5px solid #cbd5e1;
+            box-shadow: 0 14px 34px rgba(15, 41, 74, 0.15);
+            border: 2px solid #cbd5e1;
             position: relative;
-            animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         @keyframes cardReveal {
-            0% {
-                opacity: 0;
-                transform: translateY(24px) scale(0.97);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .top-accent-bar {
-            height: 6px;
+            height: 5px;
             background: linear-gradient(90deg, #0f294a 0%, #15803d 55%, #d97706 100%);
         }
 
+        /* Compact Horizontal Header */
         .card-header {
-            background: linear-gradient(145deg, #0f294a 0%, #163a63 65%, #14532d 100%);
+            background: linear-gradient(135deg, #0f294a 0%, #163a63 60%, #14532d 100%);
             color: #ffffff;
-            padding: 24px 22px 20px 22px;
-            text-align: center;
-            position: relative;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         .logo-frame {
-            width: 82px;
-            height: 82px;
-            margin: 0 auto 12px auto;
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
             border-radius: 50%;
             background: #ffffff;
-            padding: 4px;
-            border: 3px solid #fde68a;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-            animation: badgePop 0.8s ease 0.15s both;
-        }
-
-        @keyframes badgePop {
-            0% { transform: scale(0.6); opacity: 0; }
-            70% { transform: scale(1.06); opacity: 1; }
-            100% { transform: scale(1); opacity: 1; }
+            padding: 3px;
+            border: 2px solid #fde68a;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
         }
 
         .logo-frame img {
@@ -93,28 +80,32 @@
             border-radius: 50%;
         }
 
+        .header-text {
+            text-align: left;
+            flex: 1;
+        }
+
         .org-name {
             margin: 0;
-            font-size: 24px;
+            font-size: 19px;
             font-weight: bold;
-            letter-spacing: 0.2px;
+            line-height: 1.2;
             color: #ffffff;
         }
 
         .exam-subtitle {
-            margin: 5px 0 0 0;
-            font-size: 14.5px;
+            margin: 2px 0 0 0;
+            font-size: 12.5px;
             color: #e2e8f0;
         }
 
         .doc-pill {
             display: inline-block;
-            margin-top: 10px;
-            padding: 4px 16px;
+            margin-top: 4px;
+            padding: 2px 10px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            font-size: 13px;
+            background: rgba(255, 255, 255, 0.16);
+            font-size: 11.5px;
             font-weight: bold;
             color: #fef08a;
         }
@@ -122,26 +113,20 @@
         .congrats-banner {
             background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 50%, #f0fdf4 100%);
             border-bottom: 1px solid #fde68a;
-            padding: 12px 18px;
+            padding: 7px 12px;
             text-align: center;
             color: #78350f;
-            font-size: 15px;
+            font-size: 13.5px;
             font-weight: bold;
-            animation: softHighlight 1.8s ease-in-out 2;
-        }
-
-        @keyframes softHighlight {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.04); }
         }
 
         .congrats-banner i {
             color: #d97706;
-            margin-right: 6px;
+            margin-right: 4px;
         }
 
         .card-content {
-            padding: 22px;
+            padding: 14px 16px;
             position: relative;
         }
 
@@ -150,144 +135,126 @@
             position: absolute;
             inset: 0;
             background: url('logo.jpg.jpeg') no-repeat center center;
-            background-size: 230px;
-            opacity: 0.04;
+            background-size: 180px;
+            opacity: 0.045;
             pointer-events: none;
         }
 
-        .details-card {
+        /* Compact 2-Column Info Grid */
+        .info-grid {
             position: relative;
             z-index: 1;
-            border: 1px solid #cbd5e1;
-            border-radius: 12px;
-            overflow: hidden;
-            background: rgba(255, 255, 255, 0.94);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
         }
 
-        .details-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 15.5px;
-        }
-
-        .details-table tr {
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .details-table tr:last-child {
-            border-bottom: none;
-        }
-
-        .details-table td {
-            padding: 12px 16px;
-            vertical-align: middle;
-        }
-
-        .details-table td:first-child {
-            width: 38%;
+        .info-item {
             background: #f8fafc;
-            color: #334155;
-            font-weight: bold;
-            border-right: 1px solid #e2e8f0;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 8px 11px;
         }
 
-        .details-table td:last-child {
-            color: #0f172a;
+        .info-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 12px;
+            color: #475569;
+            margin-bottom: 2px;
+        }
+
+        .info-value {
+            font-size: 15px;
             font-weight: bold;
+            color: #0f172a;
+            line-height: 1.25;
+        }
+
+        .scholarship-highlight {
+            grid-column: 1 / -1;
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            border-radius: 10px;
+            padding: 9px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
 
         .scholarship-tag {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 5px 15px;
+            gap: 5px;
+            padding: 4px 13px;
             border-radius: 999px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: bold;
-            background: #dcfce7;
-            color: #14532d;
-            border: 1.5px solid #22c55e;
+            background: #15803d;
+            color: #ffffff;
         }
 
         .scholarship-tag.talentpool {
-            background: #fef3c7;
-            color: #78350f;
-            border-color: #f59e0b;
+            background: #d97706;
+            color: #ffffff;
         }
 
         .scholarship-tag.special {
-            background: #dbeafe;
-            color: #1e3a8a;
-            border-color: #3b82f6;
+            background: #1d4ed8;
+            color: #ffffff;
         }
 
         .wish-box {
             position: relative;
             z-index: 1;
-            margin-top: 18px;
-            padding: 14px 16px;
-            border-radius: 12px;
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            border-left: 5px solid #15803d;
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 9px;
+            background: #fffbeb;
+            border: 1px dashed #f59e0b;
             text-align: center;
-        }
-
-        .wish-title {
-            font-size: 15.5px;
+            font-size: 13px;
+            color: #78350f;
             font-weight: bold;
-            color: #14532d;
-            margin: 0 0 4px 0;
-        }
-
-        .wish-sub {
-            font-size: 13.5px;
-            color: #334155;
-            margin: 0;
         }
 
         .card-footer-note {
             position: relative;
             z-index: 1;
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px dashed #cbd5e1;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #e2e8f0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 12.5px;
+            font-size: 11.5px;
             color: #64748b;
-            gap: 10px;
-            flex-wrap: wrap;
         }
 
+        /* Action buttons placed outside card for clean screenshots */
         .action-bar {
-            position: relative;
-            z-index: 1;
+            width: 100%;
+            max-width: 500px;
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 18px;
+            gap: 8px;
+            margin-top: 12px;
         }
 
         .action-btn {
             flex: 1;
-            min-width: 140px;
-            padding: 11px 14px;
+            padding: 10px 10px;
             border-radius: 9px;
-            font-size: 14.5px;
+            font-size: 13.5px;
             font-weight: bold;
             font-family: 'SolaimanLipi', Arial, sans-serif;
             text-decoration: none;
             text-align: center;
             cursor: pointer;
             border: none;
-            transition: transform 0.15s ease, opacity 0.15s ease;
-        }
-
-        .action-btn:hover {
-            transform: translateY(-1px);
-            opacity: 0.96;
         }
 
         .btn-primary-green {
@@ -308,7 +275,7 @@
 
         .empty-box {
             text-align: center;
-            padding: 28px 14px;
+            padding: 24px 14px;
         }
 
         @media print {
@@ -319,7 +286,6 @@
             .card-shell {
                 box-shadow: none;
                 max-width: 100%;
-                border-radius: 10px;
                 animation: none;
             }
             .action-bar {
@@ -335,98 +301,85 @@
 
         <div class="card-header">
             <div class="logo-frame">
-                <img src="logo.jpg.jpeg" alt="অভিযাত্রিক সমাজকল্যাণ সংস্থা লোগো" onerror="this.style.display='none'">
+                <img src="logo.jpg.jpeg" alt="লোগো" onerror="this.style.display='none'">
             </div>
-            <h1 class="org-name">অভিযাত্রিক সমাজকল্যাণ সংস্থা</h1>
-            <p class="exam-subtitle">৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ • ফতেপুর, গোয়াইনঘাট, সিলেট</p>
-            <div class="doc-pill"><i class="fas fa-graduation-cap"></i> বৃত্তি ফলাফল বিবরণী</div>
+            <div class="header-text">
+                <h1 class="org-name">অভিযাত্রিক সমাজকল্যাণ সংস্থা</h1>
+                <p class="exam-subtitle">৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ • ফতেপুর, গোয়াইনঘাট, সিলেট</p>
+                <span class="doc-pill"><i class="fas fa-graduation-cap"></i> বৃত্তি ফলাফল কার্ড</span>
+            </div>
         </div>
 
         <div class="congrats-banner" id="congratsBanner">
-            <i class="fas fa-award"></i> আন্তরিক অভিনন্দন! আপনি ৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬-এ বৃত্তিপ্রাপ্ত হয়েছেন।
+            <i class="fas fa-award"></i> অভিনন্দন! আপনি ৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬-এ বৃত্তিপ্রাপ্ত হয়েছেন।
         </div>
 
         <div class="card-content" id="cardContent">
-            <div class="details-card">
-                <table class="details-table">
-                    <tr>
-                        <td>শিক্ষার্থীর নাম</td>
-                        <td id="cName">----</td>
-                    </tr>
-                    <tr>
-                        <td>বৃত্তি রোল নম্বর</td>
-                        <td id="cRoll">----</td>
-                    </tr>
-                    <tr>
-                        <td>শ্রেণি</td>
-                        <td id="cClass">----</td>
-                    </tr>
-                    <tr>
-                        <td>প্রতিষ্ঠানের নাম</td>
-                        <td id="cSchool">----</td>
-                    </tr>
-                    <tr>
-                        <td>বৃত্তির ধরন</td>
-                        <td>
-                            <span class="scholarship-tag" id="cScholarship">
-                                <i class="fas fa-medal"></i> <span id="cScholarshipText">----</span>
-                            </span>
-                        </td>
-                    </tr>
-                    <tr id="cMarksRow" style="display: none;">
-                        <td>প্রাপ্ত নম্বর</td>
-                        <td id="cMarks">----</td>
-                    </tr>
-                </table>
+            <div class="info-grid">
+                <div class="info-item full-width">
+                    <span class="info-label">শিক্ষার্থীর নাম</span>
+                    <span class="info-value" id="cName">----</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">বৃত্তি রোল নম্বর</span>
+                    <span class="info-value" id="cRoll">----</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">শ্রেণি</span>
+                    <span class="info-value" id="cClass">----</span>
+                </div>
+
+                <div class="info-item full-width">
+                    <span class="info-label">প্রতিষ্ঠানের নাম</span>
+                    <span class="info-value" id="cSchool">----</span>
+                </div>
+
+                <div class="scholarship-highlight">
+                    <span class="info-label" style="margin:0; font-weight:bold; color:#14532d;">বৃত্তির ধরন</span>
+                    <span class="scholarship-tag" id="cScholarship">
+                        <i class="fas fa-medal"></i> <span id="cScholarshipText">----</span>
+                    </span>
+                </div>
+
+                <div class="info-item full-width" id="cMarksRow" style="display: none;">
+                    <span class="info-label">প্রাপ্ত নম্বর</span>
+                    <span class="info-value" id="cMarks">----</span>
+                </div>
             </div>
 
             <div class="wish-box">
-                <p class="wish-title">শুভেচ্ছা ও অভিনন্দন!</p>
-                <p class="wish-sub">তোমার মেধা, পরিশ্রম ও সাফল্যে আমরা গর্বিত। আগামীর শিক্ষাজীবন আরও আলোকিত ও সমৃদ্ধ হোক।</p>
+                শুভেচ্ছা ও অভিনন্দন! তোমার আগামীর শিক্ষাজীবন আরও আলোকিত ও সমৃদ্ধ হোক।
             </div>
 
             <div class="card-footer-note">
-                <span><i class="fas fa-shield-alt"></i> মেধাবৃত্তি পরীক্ষা বাস্তবায়ন কমিটি</span>
+                <span><i class="fas fa-shield-alt"></i> মেধাবৃত্তি বাস্তবায়ন কমিটি</span>
                 <span>অভিযাত্রিক সমাজকল্যাণ সংস্থা</span>
             </div>
-
-            <div class="action-bar">
-                <a href="result.html" class="action-btn btn-secondary-light"><i class="fas fa-search"></i> অন্য রোল খুঁজুন</a>
-                <button onclick="window.print()" class="action-btn btn-primary-navy"><i class="fas fa-print"></i> প্রিন্ট / সেভ</button>
-                <a href="index.html" class="action-btn btn-primary-green"><i class="fas fa-home"></i> হোমপেজ</a>
-            </div>
         </div>
+    </div>
+
+    <div class="action-bar" id="actionBar">
+        <a href="result.html" class="action-btn btn-secondary-light"><i class="fas fa-search"></i> অন্য রোল</a>
+        <button onclick="window.print()" class="action-btn btn-primary-navy"><i class="fas fa-print"></i> প্রিন্ট / সেভ</button>
+        <a href="index.html" class="action-btn btn-primary-green"><i class="fas fa-home"></i> হোমপেজ</a>
     </div>
 
     <script>
         function triggerCelebrationEffects() {
             if (typeof confetti !== "function") return;
-
             const colors = ["#15803d", "#0f294a", "#f59e0b", "#16a34a", "#eab308"];
-
             confetti({
-                particleCount: 75,
-                spread: 75,
-                origin: { y: 0.52 },
+                particleCount: 70,
+                spread: 70,
+                origin: { y: 0.5 },
                 colors: colors
             });
-
             setTimeout(() => {
-                confetti({
-                    particleCount: 45,
-                    angle: 60,
-                    spread: 55,
-                    origin: { x: 0.12, y: 0.65 },
-                    colors: colors
-                });
-                confetti({
-                    particleCount: 45,
-                    angle: 120,
-                    spread: 55,
-                    origin: { x: 0.88, y: 0.65 },
-                    colors: colors
-                });
-            }, 320);
+                confetti({ particleCount: 40, angle: 60, spread: 55, origin: { x: 0.12, y: 0.6 }, colors: colors });
+                confetti({ particleCount: 40, angle: 120, spread: 55, origin: { x: 0.88, y: 0.6 }, colors: colors });
+            }, 300);
         }
 
         function applyScholarshipStyle(typeText) {
@@ -448,14 +401,15 @@
             const raw = sessionStorage.getItem("selectedScholarshipResult");
             if (!raw) {
                 document.getElementById("congratsBanner").style.display = "none";
+                document.getElementById("actionBar").style.display = "none";
                 document.getElementById("cardContent").innerHTML = `
                     <div class="empty-box">
-                        <p style="font-size:16px; font-weight:bold; color:#b91c1c; margin-bottom:16px;">
+                        <p style="font-size:15px; font-weight:bold; color:#b91c1c; margin-bottom:14px;">
                             কোনো ফলাফল তথ্য পাওয়া যায়নি। অনুগ্রহ করে শ্রেণি ও রোল দিয়ে আবার অনুসন্ধান করুন।
                         </p>
-                        <div class="action-bar">
-                            <a href="result.html" class="action-btn btn-primary-green"><i class="fas fa-search"></i> ফলাফল খুঁজুন</a>
-                        </div>
+                        <a href="result.html" class="action-btn btn-primary-green" style="display:inline-block; padding:10px 20px;">
+                            <i class="fas fa-search"></i> ফলাফল খুঁজুন
+                        </a>
                     </div>
                 `;
                 return;
@@ -470,7 +424,7 @@
 
             if (data.marks) {
                 document.getElementById("cMarks").innerText = data.marks;
-                document.getElementById("cMarksRow").style.display = "table-row";
+                document.getElementById("cMarksRow").style.display = "block";
             }
 
             triggerCelebrationEffects();
