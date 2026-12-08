@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ফলাফল - ৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ | অভিযাত্রিক সমাজকল্যাণ সংস্থা</title>
+    <title>ফলাফল অনুসন্ধান - ৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ | অভিযাত্রিক সমাজকল্যাণ সংস্থা</title>
     <link href="https://fonts.googleapis.com/css2?family=SolaimanLipi&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
@@ -19,12 +19,12 @@
             color: #0f172a;
         }
         .result-box {
-            max-width: 650px;
-            margin: 25px auto;
+            max-width: 620px;
+            margin: 30px auto;
             background: #ffffff;
-            padding: 26px;
-            border-radius: 12px;
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.08);
             border-top: 5px solid #2e7d32;
         }
         .header-title {
@@ -34,12 +34,13 @@
             padding-bottom: 14px;
         }
         .header-title img {
-            width: 60px;
-            height: 60px;
+            width: 64px;
+            height: 64px;
             border-radius: 50%;
             border: 2px solid #2e7d32;
             object-fit: contain;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
+            background: #ffffff;
         }
         .header-title h1 {
             margin: 0;
@@ -54,7 +55,7 @@
         .header-title p {
             margin: 0;
             color: #475569;
-            font-size: 13.5px;
+            font-size: 14px;
         }
         .form-group {
             margin-bottom: 14px;
@@ -69,7 +70,7 @@
         .form-group select,
         .form-group input {
             width: 100%;
-            padding: 11px 14px;
+            padding: 12px 14px;
             border: 2px solid #cbd5e1;
             border-radius: 8px;
             font-size: 15px;
@@ -83,7 +84,7 @@
         }
         .search-btn {
             width: 100%;
-            padding: 12px;
+            padding: 13px;
             background-color: #2e7d32;
             color: #ffffff;
             border: none;
@@ -92,7 +93,7 @@
             font-weight: bold;
             cursor: pointer;
             font-family: 'SolaimanLipi', Arial, sans-serif;
-            margin-top: 6px;
+            margin-top: 8px;
         }
         .search-btn:hover {
             background-color: #1b5e20;
@@ -107,54 +108,6 @@
             text-align: center;
             font-weight: bold;
             display: none;
-        }
-        .result-card {
-            margin-top: 22px;
-            border: 2px solid #2e7d32;
-            border-radius: 10px;
-            overflow: hidden;
-            display: none;
-        }
-        .result-card-header {
-            background: #003366;
-            color: #ffffff;
-            padding: 12px 16px;
-            font-weight: bold;
-            font-size: 17px;
-            text-align: center;
-        }
-        .result-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 15px;
-        }
-        .result-table td {
-            padding: 10px 14px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .result-table td:first-child {
-            font-weight: bold;
-            width: 38%;
-            background: #f8fafc;
-            color: #0f172a;
-        }
-        .badge-scholarship {
-            display: inline-block;
-            background: #dcfce7;
-            color: #166534;
-            border: 1px solid #86efac;
-            padding: 4px 14px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 15px;
-        }
-        .congrats-note {
-            background: #f0fdf4;
-            color: #166534;
-            text-align: center;
-            padding: 10px;
-            font-size: 14px;
-            font-weight: bold;
         }
         .back-home {
             text-align: center;
@@ -175,10 +128,10 @@
             <img src="logo.jpg.jpeg" alt="Logo" onerror="this.style.display='none'">
             <h1>অভিযাত্রিক সমাজকল্যাণ সংস্থা</h1>
             <h2>৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ — ফলাফল</h2>
-            <p>শ্রেণি ও বৃত্তি রোল নম্বর দিয়ে ফলাফল অনুসন্ধান করুন</p>
+            <p>শ্রেণি ও বৃত্তি রোল নম্বর দিয়ে ফলাফল দেখুন</p>
         </div>
 
-        <form onsubmit="event.preventDefault(); findResult();">
+        <form onsubmit="event.preventDefault(); goToResultCard();">
             <div class="form-group">
                 <label for="classSelect">শ্রেণি নির্বাচন করুন:</label>
                 <select id="classSelect">
@@ -195,7 +148,7 @@
 
             <div class="form-group">
                 <label for="rollInput">বৃত্তি রোল নম্বর লিখুন:</label>
-                <input type="text" id="rollInput" placeholder="যেমন: 4001">
+                <input type="text" id="rollInput" placeholder="যেমন: 10001">
             </div>
 
             <button type="submit" class="search-btn">
@@ -204,39 +157,6 @@
         </form>
 
         <div class="error-msg" id="errorMsg"></div>
-
-        <div class="result-card" id="resultCard">
-            <div class="result-card-header">বৃত্তি ফলাফল বিবরণী</div>
-            <table class="result-table">
-                <tr>
-                    <td>শিক্ষার্থীর নাম</td>
-                    <td id="outName"></td>
-                </tr>
-                <tr>
-                    <td>বৃত্তি রোল</td>
-                    <td id="outRoll"></td>
-                </tr>
-                <tr>
-                    <td>শ্রেণি</td>
-                    <td id="outClass"></td>
-                </tr>
-                <tr>
-                    <td>প্রতিষ্ঠানের নাম</td>
-                    <td id="outSchool"></td>
-                </tr>
-                <tr>
-                    <td>বৃত্তির ধরন</td>
-                    <td><span class="badge-scholarship" id="outScholarship"></span></td>
-                </tr>
-                <tr id="marksRow" style="display: none;">
-                    <td>প্রাপ্ত নম্বর</td>
-                    <td id="outMarks"></td>
-                </tr>
-            </table>
-            <div class="congrats-note">
-                অভিনন্দন! অভিযাত্রিক সমাজকল্যাণ সংস্থার পক্ষ থেকে আন্তরিক শুভেচ্ছা।
-            </div>
-        </div>
 
         <div class="back-home">
             <a href="index.html"><i class="fas fa-arrow-left"></i> হোমপেজে ফিরে যান</a>
@@ -292,16 +212,12 @@
             return v;
         }
 
-        function findResult() {
+        function goToResultCard() {
             const selectedClass = document.getElementById("classSelect").value.trim();
             const rollQuery = normalizeDigits(document.getElementById("rollInput").value);
             const errorMsg = document.getElementById("errorMsg");
-            const resultCard = document.getElementById("resultCard");
-            const marksRow = document.getElementById("marksRow");
 
             errorMsg.style.display = "none";
-            resultCard.style.display = "none";
-            marksRow.style.display = "none";
 
             if (!selectedClass) {
                 errorMsg.innerText = "দয়া করে শ্রেণি নির্বাচন করুন।";
@@ -332,19 +248,17 @@
                 return;
             }
 
-            document.getElementById("outName").innerText = getVal(match, ["Name", "শিক্ষার্থীর নাম", "নাম"]) || "----";
-            document.getElementById("outRoll").innerText = getVal(match, ["Roll", "বৃত্তি রোল", "রোল"]) || rollQuery;
-            document.getElementById("outClass").innerText = getVal(match, ["Class", "শ্রেণি", "শ্রেণী"]) || selectedClass;
-            document.getElementById("outSchool").innerText = getVal(match, ["School", "প্রতিষ্ঠানের নাম", "প্রতিষ্ঠান"]) || "----";
-            document.getElementById("outScholarship").innerText = getVal(match, ["Scholarship", "Grade", "Type", "বৃত্তির ধরন", "ফলাফল", "Status"]) || "বৃত্তিপ্রাপ্ত";
+            const payload = {
+                name: getVal(match, ["Name", "শিক্ষার্থীর নাম", "নাম"]) || "----",
+                roll: getVal(match, ["Roll", "বৃত্তি রোল", "রোল"]) || rollQuery,
+                cls: getVal(match, ["Class", "শ্রেণি", "শ্রেণী"]) || selectedClass,
+                school: getVal(match, ["School", "প্রতিষ্ঠানের নাম", "প্রতিষ্ঠান"]) || "----",
+                scholarship: getVal(match, ["Scholarship", "Grade", "Type", "বৃত্তির ধরন", "ফলাফল", "Status"]) || "বৃত্তিপ্রাপ্ত",
+                marks: getVal(match, ["Marks", "Total Marks", "প্রাপ্ত নম্বর", "নম্বর"]) || ""
+            };
 
-            const marks = getVal(match, ["Marks", "Total Marks", "প্রাপ্ত নম্বর", "নম্বর"]);
-            if (marks) {
-                document.getElementById("outMarks").innerText = marks;
-                marksRow.style.display = "table-row";
-            }
-
-            resultCard.style.display = "block";
+            sessionStorage.setItem("selectedScholarshipResult", JSON.stringify(payload));
+            window.location.href = "result-card.html";
         }
     </script>
 </body>
