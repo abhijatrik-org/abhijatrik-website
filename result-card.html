@@ -52,19 +52,18 @@
             background: linear-gradient(90deg, #0f294a 0%, #15803d 100%);
         }
 
-        /* Header with Larger Logo & Right-Shifted Aligned Text */
         .card-header {
             background: linear-gradient(135deg, #0f294a 0%, #163a63 58%, #14532d 100%);
             color: #ffffff;
-            padding: 13px 16px;
+            padding: 12px 15px;
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
         }
 
         .logo-frame {
-            width: 66px;
-            height: 66px;
+            width: 64px;
+            height: 64px;
             flex-shrink: 0;
             border-radius: 50%;
             background: #ffffff;
@@ -84,32 +83,32 @@
             text-align: left;
             flex: 1;
             padding-left: 2px;
-            line-height: 1.25;
+            line-height: 1.22;
         }
 
         .org-name {
             margin: 0;
-            font-size: 18.5px;
+            font-size: 18px;
             font-weight: bold;
             color: #ffffff;
         }
 
         .exam-line {
             margin: 2px 0 0 0;
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: bold;
             color: #ffffff;
         }
 
         .location-line {
-            margin: 1px 0 4px 0;
+            margin: 1px 0 3px 0;
             font-size: 11.5px;
             color: #cbd5e1;
         }
 
         .doc-pill {
             display: inline-block;
-            padding: 2px 10px;
+            padding: 1.5px 9px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.16);
             font-size: 11px;
@@ -120,10 +119,10 @@
         .congrats-banner {
             background: linear-gradient(90deg, #eff6ff 0%, #f0fdf4 100%);
             border-bottom: 1px solid #bbf7d0;
-            padding: 6px 10px;
+            padding: 5.5px 10px;
             text-align: center;
             color: #0f294a;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: bold;
         }
 
@@ -133,7 +132,7 @@
         }
 
         .card-content {
-            padding: 11px 14px 12px 14px;
+            padding: 10px 14px 11px 14px;
             position: relative;
         }
 
@@ -147,20 +146,19 @@
             pointer-events: none;
         }
 
-        /* Compact 2-Column Info Grid */
         .info-grid {
             position: relative;
             z-index: 1;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            gap: 5.5px;
         }
 
         .info-item {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
-            padding: 6px 10px;
+            padding: 5.5px 10px;
         }
 
         .info-item.full-width {
@@ -169,25 +167,48 @@
 
         .info-label {
             display: block;
-            font-size: 11px;
+            font-size: 10.5px;
             color: #475569;
             margin-bottom: 1px;
         }
 
         .info-value {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: bold;
             color: #0f172a;
-            line-height: 1.2;
+            line-height: 1.18;
         }
 
-        /* Green Tone for Scholarship Type Box */
+        .merit-box {
+            grid-column: 1 / -1;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .merit-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2.5px 11px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: bold;
+            background: #0f294a;
+            color: #ffffff;
+        }
+
         .scholarship-highlight {
             grid-column: 1 / -1;
             background: #f0fdf4;
             border: 1.5px solid #86efac;
             border-radius: 9px;
-            padding: 6.5px 10px;
+            padding: 6px 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -198,65 +219,51 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 3px 12px;
+            padding: 2.5px 12px;
             border-radius: 999px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: bold;
             background: #15803d;
             color: #ffffff;
         }
 
-        .scholarship-tag.talentpool {
-            background: #15803d;
-            color: #ffffff;
-        }
-
-        .scholarship-tag.special {
-            background: #166534;
-            color: #ffffff;
-        }
-
-        /* Distinct Navy-Blue Tone for Wish Box (Different from Scholarship Box) */
         .wish-box {
             position: relative;
             z-index: 1;
-            margin-top: 8px;
-            padding: 8px 12px;
-            border-radius: 10px;
+            margin-top: 7px;
+            padding: 7px 11px;
+            border-radius: 9px;
             background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
             border: 1px solid #bfdbfe;
             border-left: 4px solid #0f294a;
-            box-shadow: 0 2px 8px rgba(15, 41, 74, 0.06);
             text-align: center;
         }
 
         .wish-badge {
             display: inline-block;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: bold;
             color: #0f294a;
-            margin-bottom: 1px;
         }
 
         .wish-text {
-            font-size: 12.5px;
+            font-size: 12px;
             color: #1e3a8a;
             font-weight: bold;
-            line-height: 1.25;
+            line-height: 1.22;
         }
 
-        /* Action buttons placed outside card for clean screenshots */
         .action-bar {
             width: 100%;
             max-width: 495px;
             display: flex;
             gap: 8px;
-            margin-top: 9px;
+            margin-top: 8px;
         }
 
         .action-btn {
             flex: 1;
-            padding: 8.5px 8px;
+            padding: 8px 8px;
             border-radius: 8px;
             font-size: 13px;
             font-weight: bold;
@@ -347,8 +354,13 @@
                     <span class="info-value" id="cSchool">----</span>
                 </div>
 
+                <div class="merit-box" id="cMeritRow" style="display: none;">
+                    <span class="info-label" style="margin:0; font-weight:bold; color:#0f294a; font-size:11.5px;">মেধাক্রম</span>
+                    <span class="merit-pill"><i class="fas fa-trophy"></i> <span id="cMerit">----</span></span>
+                </div>
+
                 <div class="scholarship-highlight">
-                    <span class="info-label" style="margin:0; font-weight:bold; color:#14532d; font-size:12px;">বৃত্তির ধরন</span>
+                    <span class="info-label" style="margin:0; font-weight:bold; color:#14532d; font-size:11.5px;">বৃত্তির ধরন</span>
                     <span class="scholarship-tag" id="cScholarship">
                         <i class="fas fa-medal"></i> <span id="cScholarshipText">----</span>
                     </span>
@@ -389,21 +401,6 @@
             }, 300);
         }
 
-        function applyScholarshipStyle(typeText) {
-            const badge = document.getElementById("cScholarship");
-            const textEl = document.getElementById("cScholarshipText");
-            const lower = (typeText || "").toLowerCase();
-
-            textEl.innerText = typeText || "বৃত্তিপ্রাপ্ত";
-            badge.classList.remove("talentpool", "special");
-
-            if (lower.includes("talent") || lower.includes("ট্যালেন্ট") || lower.includes("টেলেন্ট")) {
-                badge.classList.add("talentpool");
-            } else if (lower.includes("special") || lower.includes("বিশেষ")) {
-                badge.classList.add("special");
-            }
-        }
-
         window.onload = function () {
             const raw = sessionStorage.getItem("selectedScholarshipResult");
             if (!raw) {
@@ -427,7 +424,12 @@
             document.getElementById("cRoll").innerText = data.roll || "----";
             document.getElementById("cClass").innerText = data.cls || "----";
             document.getElementById("cSchool").innerText = data.school || "----";
-            applyScholarshipStyle(data.scholarship);
+            document.getElementById("cScholarshipText").innerText = data.scholarship || "বৃত্তিপ্রাপ্ত";
+
+            if (data.merit) {
+                document.getElementById("cMerit").innerText = data.merit;
+                document.getElementById("cMeritRow").style.display = "flex";
+            }
 
             if (data.marks) {
                 document.getElementById("cMarks").innerText = data.marks;
