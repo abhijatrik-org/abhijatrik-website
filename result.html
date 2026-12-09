@@ -190,85 +190,6 @@
             font-size: 14px;
             display: none;
         }
-        .school-summary {
-            display: none;
-            margin-top: 14px;
-            background: #f0fdf4;
-            border: 1.5px solid #86efac;
-            border-radius: 9px;
-            padding: 10px 12px;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .school-summary-title {
-            font-size: 15px;
-            font-weight: bold;
-            color: #0f294a;
-        }
-        .school-count-badge {
-            background: #15803d;
-            color: #ffffff;
-            padding: 3px 11px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: bold;
-        }
-        .table-container {
-            display: none;
-            margin-top: 10px;
-            overflow-x: auto;
-            border: 1px solid #cbd5e1;
-            border-radius: 9px;
-            background: #ffffff;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13.5px;
-        }
-        th {
-            background: #0f294a;
-            color: #ffffff;
-            padding: 9px 10px;
-            text-align: left;
-            white-space: nowrap;
-        }
-        td {
-            padding: 8px 10px;
-            border-bottom: 1px solid #e2e8f0;
-            vertical-align: middle;
-        }
-        tr:last-child td {
-            border-bottom: none;
-        }
-        tr:nth-child(even) td {
-            background: #f8fafc;
-        }
-        .badge-type {
-            display: inline-block;
-            background: #dcfce7;
-            color: #14532d;
-            border: 1px solid #86efac;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: bold;
-            white-space: nowrap;
-        }
-        .btn-mini-card {
-            background: #0f294a;
-            color: #ffffff;
-            border: none;
-            padding: 4px 9px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: bold;
-            font-family: 'SolaimanLipi', Arial, sans-serif;
-            cursor: pointer;
-            white-space: nowrap;
-        }
         .back-home {
             text-align: center;
             margin-top: 18px;
@@ -356,32 +277,11 @@
                     </div>
                 </div>
 
-                <button type="button" class="btn-navy" onclick="showSchoolResults()">
+                <button type="button" class="btn-navy" onclick="openSchoolResultPage()">
                     <i class="fas fa-list-ul"></i> প্রতিষ্ঠানভিত্তিক ফলাফল দেখুন
                 </button>
 
                 <div class="error-msg" id="schoolErrorMsg"></div>
-
-                <div class="school-summary" id="schoolSummary">
-                    <span class="school-summary-title" id="summarySchoolName">----</span>
-                    <span class="school-count-badge" id="summarySchoolCount">০ জন</span>
-                </div>
-
-                <div class="table-container" id="schoolTableContainer">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ক্রমিক</th>
-                                <th>রোল</th>
-                                <th>শিক্ষার্থীর নাম</th>
-                                <th>শ্রেণি</th>
-                                <th>বৃত্তির ধরন</th>
-                                <th>কার্ড</th>
-                            </tr>
-                        </thead>
-                        <tbody id="schoolTableBody"></tbody>
-                    </table>
-                </div>
             </div>
 
             <div class="back-home">
@@ -525,18 +425,12 @@
             window.location.href = "result-card.html";
         }
 
-        function showSchoolResults() {
+        function openSchoolResultPage() {
             const selectedSchool = document.getElementById("schoolSelect").value;
             const selectedClass = document.getElementById("schoolClassFilter").value;
             const errBox = document.getElementById("schoolErrorMsg");
-            const summaryBox = document.getElementById("schoolSummary");
-            const tableContainer = document.getElementById("schoolTableContainer");
-            const tbody = document.getElementById("schoolTableBody");
 
             errBox.style.display = "none";
-            summaryBox.style.display = "none";
-            tableContainer.style.display = "none";
-            tbody.innerHTML = "";
 
             if (!selectedSchool) {
                 errBox.innerText = "দয়া করে ড্রপডাউন থেকে একটি প্রতিষ্ঠান নির্বাচন করুন।";
@@ -544,57 +438,11 @@
                 return;
             }
 
-            const targetSchoolKey = selectedSchool.toLowerCase().replace(/\s+/g, " ");
-            const targetClassNorm = selectedClass === "ALL" ? null : normalizeClass(selectedClass);
-
-            const matchedRows = resultRows.filter(r => {
-                const rowSchool = getVal(r, ["School", "প্রতিষ্ঠানের নাম", "প্রতিষ্ঠান"]);
-                if (rowSchool.toLowerCase().replace(/\s+/g, " ") !== targetSchoolKey) return false;
-
-                if (targetClassNorm) {
-                    const rowClassNorm = normalizeClass(getVal(r, ["Class", "শ্রেণি", "শ্রেণী"]));
-                    return rowClassNorm === targetClassNorm;
-                }
-                return true;
-            });
-
-            if (matchedRows.length === 0) {
-                errBox.innerText = "এই প্রতিষ্ঠানে নির্বাচিত শ্রেণির কোনো বৃত্তিপ্রাপ্ত ফলাফল পাওয়া যায়নি।";
-                errBox.style.display = "block";
-                return;
-            }
-
-            document.getElementById("summarySchoolName").innerText = selectedSchool;
-            document.getElementById("summarySchoolCount").innerText = `মোট বৃত্তিপ্রাপ্ত: ${toBanglaDigits(matchedRows.length)} জন`;
-            summaryBox.style.display = "flex";
-
-            matchedRows.forEach((r, index) => {
-                const payload = buildStudentPayload(r, "----", "----", selectedSchool);
-
-                const tr = document.createElement("tr");
-                tr.innerHTML = `
-                    <td>${toBanglaDigits(index + 1)}</td>
-                    <td><strong>${payload.roll}</strong></td>
-                    <td>${payload.name}</td>
-                    <td>${payload.cls}</td>
-                    <td><span class="badge-type">${payload.scholarship}</span></td>
-                    <td></td>
-                `;
-
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "btn-mini-card";
-                btn.innerHTML = `<i class="fas fa-id-card"></i> কার্ড`;
-                btn.onclick = function () {
-                    sessionStorage.setItem("selectedScholarshipResult", JSON.stringify(payload));
-                    window.location.href = "result-card.html";
-                };
-                tr.lastElementChild.appendChild(btn);
-
-                tbody.appendChild(tr);
-            });
-
-            tableContainer.style.display = "block";
+            sessionStorage.setItem("selectedSchoolResultQuery", JSON.stringify({
+                school: selectedSchool,
+                clsFilter: selectedClass
+            }));
+            window.location.href = "school-result.html";
         }
     </script>
 </body>
