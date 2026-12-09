@@ -13,108 +13,268 @@
         }
         body {
             font-family: 'SolaimanLipi', Arial, sans-serif;
-            background-color: #f1f5f9;
+            background-color: #eef2f6;
             margin: 0;
-            padding: 18px;
+            padding: 16px 12px;
             color: #0f172a;
         }
-        .result-box {
-            max-width: 620px;
-            margin: 30px auto;
+        .main-wrapper {
+            max-width: 720px;
+            margin: 16px auto;
             background: #ffffff;
-            padding: 28px;
-            border-radius: 14px;
-            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.08);
-            border-top: 5px solid #2e7d32;
+            border-radius: 15px;
+            box-shadow: 0 10px 28px rgba(15, 41, 74, 0.10);
+            border-top: 5px solid #15803d;
+            overflow: hidden;
         }
         .header-title {
-            text-align: center;
-            margin-bottom: 22px;
-            border-bottom: 1.5px solid #e2e8f0;
-            padding-bottom: 14px;
+            background: linear-gradient(135deg, #0f294a 0%, #163a63 60%, #14532d 100%);
+            color: #ffffff;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
         .header-title img {
-            width: 64px;
-            height: 64px;
+            width: 62px;
+            height: 62px;
             border-radius: 50%;
-            border: 2px solid #2e7d32;
+            border: 2px solid #bbf7d0;
             object-fit: contain;
-            margin-bottom: 8px;
             background: #ffffff;
+            padding: 2px;
+            flex-shrink: 0;
         }
-        .header-title h1 {
+        .header-text h1 {
             margin: 0;
-            color: #b30000;
-            font-size: 22px;
+            color: #ffffff;
+            font-size: 20px;
         }
-        .header-title h2 {
-            margin: 4px 0;
-            color: #003366;
-            font-size: 18px;
+        .header-text h2 {
+            margin: 2px 0;
+            color: #dcfce7;
+            font-size: 15px;
+            font-weight: normal;
         }
-        .header-title p {
+        .header-text p {
             margin: 0;
-            color: #475569;
-            font-size: 14px;
+            color: #cbd5e1;
+            font-size: 12.5px;
+        }
+        .content-body {
+            padding: 20px;
+        }
+        .section-card {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .section-heading {
+            margin: 0 0 14px 0;
+            font-size: 17px;
+            font-weight: bold;
+            color: #0f294a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1.5px solid #cbd5e1;
+            padding-bottom: 8px;
+        }
+        .section-heading i {
+            color: #15803d;
+        }
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .school-filter-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 600px) {
+            .form-row-2,
+            .school-filter-row {
+                grid-template-columns: 1fr;
+            }
         }
         .form-group {
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .form-group label {
             display: block;
             font-weight: bold;
-            margin-bottom: 6px;
-            font-size: 15px;
+            margin-bottom: 5px;
+            font-size: 14px;
             color: #1e293b;
         }
         .form-group select,
         .form-group input {
             width: 100%;
-            padding: 12px 14px;
-            border: 2px solid #cbd5e1;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
             border-radius: 8px;
-            font-size: 15px;
+            font-size: 14.5px;
             font-family: 'SolaimanLipi', Arial, sans-serif;
             outline: none;
             background: #ffffff;
+            color: #0f172a;
         }
         .form-group select:focus,
         .form-group input:focus {
-            border-color: #2e7d32;
+            border-color: #15803d;
         }
-        .search-btn {
+        .btn-green {
             width: 100%;
-            padding: 13px;
-            background-color: #2e7d32;
+            padding: 11px;
+            background-color: #15803d;
             color: #ffffff;
             border: none;
             border-radius: 8px;
-            font-size: 16px;
+            font-size: 15.5px;
             font-weight: bold;
             cursor: pointer;
             font-family: 'SolaimanLipi', Arial, sans-serif;
-            margin-top: 8px;
         }
-        .search-btn:hover {
-            background-color: #1b5e20;
+        .btn-green:hover {
+            background-color: #166534;
+        }
+        .btn-navy {
+            width: 100%;
+            padding: 11px;
+            background-color: #0f294a;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15.5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+        }
+        .btn-navy:hover {
+            background-color: #1e3a8a;
+        }
+        .divider-or {
+            text-align: center;
+            margin: 18px 0;
+            position: relative;
+        }
+        .divider-or::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #cbd5e1;
+        }
+        .divider-or span {
+            position: relative;
+            background: #ffffff;
+            padding: 0 14px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #64748b;
         }
         .error-msg {
-            margin-top: 16px;
-            padding: 12px;
+            margin-top: 12px;
+            padding: 10px 12px;
             background: #fef2f2;
             border: 1px solid #fecaca;
             color: #b91c1c;
             border-radius: 8px;
             text-align: center;
             font-weight: bold;
+            font-size: 14px;
             display: none;
+        }
+        .school-summary {
+            display: none;
+            margin-top: 14px;
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            border-radius: 9px;
+            padding: 10px 12px;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .school-summary-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #0f294a;
+        }
+        .school-count-badge {
+            background: #15803d;
+            color: #ffffff;
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: bold;
+        }
+        .table-container {
+            display: none;
+            margin-top: 10px;
+            overflow-x: auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            background: #ffffff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+        th {
+            background: #0f294a;
+            color: #ffffff;
+            padding: 9px 10px;
+            text-align: left;
+            white-space: nowrap;
+        }
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+        .badge-type {
+            display: inline-block;
+            background: #dcfce7;
+            color: #14532d;
+            border: 1px solid #86efac;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .btn-mini-card {
+            background: #0f294a;
+            color: #ffffff;
+            border: none;
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            cursor: pointer;
+            white-space: nowrap;
         }
         .back-home {
             text-align: center;
             margin-top: 18px;
         }
         .back-home a {
-            color: #003366;
+            color: #0f294a;
             text-decoration: none;
             font-weight: bold;
             font-size: 14px;
@@ -123,43 +283,110 @@
 </head>
 <body>
 
-    <div class="result-box">
+    <div class="main-wrapper">
         <div class="header-title">
             <img src="logo.jpg.jpeg" alt="Logo" onerror="this.style.display='none'">
-            <h1>অভিযাত্রিক সমাজকল্যাণ সংস্থা</h1>
-            <h2>৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ — ফলাফল</h2>
-            <p>শ্রেণি ও বৃত্তি রোল নম্বর দিয়ে ফলাফল দেখুন</p>
+            <div class="header-text">
+                <h1>অভিযাত্রিক সমাজকল্যাণ সংস্থা</h1>
+                <h2>৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ — ফলাফল</h2>
+                <p>ফতেপুর, গোয়াইনঘাট, সিলেট</p>
+            </div>
         </div>
 
-        <form onsubmit="event.preventDefault(); goToResultCard();">
-            <div class="form-group">
-                <label for="classSelect">শ্রেণি নির্বাচন করুন:</label>
-                <select id="classSelect">
-                    <option value="">-- শ্রেণি সিলেক্ট করুন --</option>
-                    <option value="৪র্থ">৪র্থ শ্রেণি</option>
-                    <option value="৫ম">৫ম শ্রেণি</option>
-                    <option value="৬ষ্ঠ">৬ষ্ঠ শ্রেণি</option>
-                    <option value="৭ম">৭ম শ্রেণি</option>
-                    <option value="৮ম">৮ম শ্রেণি</option>
-                    <option value="৯ম">৯ম শ্রেণি</option>
-                    <option value="১০ম">১০ম শ্রেণি</option>
-                </select>
+        <div class="content-body">
+            <!-- ১. ব্যক্তিগত ফলাফল অংশ -->
+            <div class="section-card">
+                <h3 class="section-heading"><i class="fas fa-user-graduate"></i> ব্যক্তিগত ফলাফল অনুসন্ধান</h3>
+                <form onsubmit="event.preventDefault(); goToResultCard();">
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="classSelect">শ্রেণি নির্বাচন করুন:</label>
+                            <select id="classSelect">
+                                <option value="">-- শ্রেণি সিলেক্ট করুন --</option>
+                                <option value="৪র্থ">৪র্থ শ্রেণি</option>
+                                <option value="৫ম">৫ম শ্রেণি</option>
+                                <option value="৬ষ্ঠ">৬ষ্ঠ শ্রেণি</option>
+                                <option value="৭ম">৭ম শ্রেণি</option>
+                                <option value="৮ম">৮ম শ্রেণি</option>
+                                <option value="৯ম">৯ম শ্রেণি</option>
+                                <option value="১০ম">১০ম শ্রেণি</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rollInput">বৃত্তি রোল নম্বর লিখুন:</label>
+                            <input type="text" id="rollInput" placeholder="যেমন: 10001">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-green">
+                        <i class="fas fa-search"></i> ফলাফল দেখুন
+                    </button>
+                </form>
+
+                <div class="error-msg" id="errorMsg"></div>
             </div>
 
-            <div class="form-group">
-                <label for="rollInput">বৃত্তি রোল নম্বর লিখুন:</label>
-                <input type="text" id="rollInput" placeholder="যেমন: 10001">
+            <div class="divider-or"><span>অথবা</span></div>
+
+            <!-- ২. প্রতিষ্ঠানভিত্তিক ফলাফল অংশ -->
+            <div class="section-card">
+                <h3 class="section-heading"><i class="fas fa-school"></i> প্রতিষ্ঠানভিত্তিক ফলাফল (<span id="totalSchoolCount">...</span> টি প্রতিষ্ঠান)</h3>
+
+                <div class="school-filter-row">
+                    <div class="form-group">
+                        <label for="schoolSelect">প্রতিষ্ঠানের নাম নির্বাচন করুন:</label>
+                        <select id="schoolSelect">
+                            <option value="">-- প্রতিষ্ঠান লোড হচ্ছে... --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="schoolClassFilter">শ্রেণি (ঐচ্ছিক):</label>
+                        <select id="schoolClassFilter">
+                            <option value="ALL">সব শ্রেণি</option>
+                            <option value="৪র্থ">৪র্থ শ্রেণি</option>
+                            <option value="৫ম">৫ম শ্রেণি</option>
+                            <option value="৬ষ্ঠ">৬ষ্ঠ শ্রেণি</option>
+                            <option value="৭ম">৭ম শ্রেণি</option>
+                            <option value="৮ম">৮ম শ্রেণি</option>
+                            <option value="৯ম">৯ম শ্রেণি</option>
+                            <option value="১০ম">১০ম শ্রেণি</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-navy" onclick="showSchoolResults()">
+                    <i class="fas fa-list-ul"></i> প্রতিষ্ঠানভিত্তিক ফলাফল দেখুন
+                </button>
+
+                <div class="error-msg" id="schoolErrorMsg"></div>
+
+                <div class="school-summary" id="schoolSummary">
+                    <span class="school-summary-title" id="summarySchoolName">----</span>
+                    <span class="school-count-badge" id="summarySchoolCount">০ জন</span>
+                </div>
+
+                <div class="table-container" id="schoolTableContainer">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ক্রমিক</th>
+                                <th>রোল</th>
+                                <th>শিক্ষার্থীর নাম</th>
+                                <th>শ্রেণি</th>
+                                <th>বৃত্তির ধরন</th>
+                                <th>কার্ড</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schoolTableBody"></tbody>
+                    </table>
+                </div>
             </div>
 
-            <button type="submit" class="search-btn">
-                <i class="fas fa-search"></i> ফলাফল দেখুন
-            </button>
-        </form>
-
-        <div class="error-msg" id="errorMsg"></div>
-
-        <div class="back-home">
-            <a href="index.html"><i class="fas fa-arrow-left"></i> হোমপেজে ফিরে যান</a>
+            <div class="back-home">
+                <a href="index.html"><i class="fas fa-arrow-left"></i> হোমপেজে ফিরে যান</a>
+            </div>
         </div>
     </div>
 
@@ -176,9 +403,11 @@
                 complete: function (res) {
                     resultRows = res.data || [];
                     loaded = true;
+                    populateSchoolDropdown();
                 },
                 error: function (err) {
                     console.error("Result CSV error:", err);
+                    document.getElementById("schoolSelect").innerHTML = `<option value="">-- প্রতিষ্ঠান লোড ব্যর্থ হয়েছে --</option>`;
                 }
             });
         };
@@ -200,6 +429,11 @@
             return str.replace(/[০-৯]/g, d => bn.indexOf(d)).trim();
         }
 
+        function toBanglaDigits(num) {
+            const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+            return String(num).replace(/\d/g, d => bn[d]);
+        }
+
         function normalizeClass(val) {
             const v = normalizeDigits(val).toLowerCase().replace(/শ্রেণি|শ্রেণী|class/gi, "").trim();
             if (v === "4" || v.includes("চতুর্থ") || v.includes("four") || v.startsWith("4")) return "4";
@@ -210,6 +444,32 @@
             if (v === "9" || v.includes("নবম") || v.includes("nine") || v.startsWith("9")) return "9";
             if (v === "10" || v.includes("দশম") || v.includes("ten") || v.startsWith("10")) return "10";
             return v;
+        }
+
+        function populateSchoolDropdown() {
+            const select = document.getElementById("schoolSelect");
+            const uniqueSchools = new Map();
+
+            resultRows.forEach(r => {
+                const sc = getVal(r, ["School", "প্রতিষ্ঠানের নাম", "প্রতিষ্ঠান"]);
+                if (sc) {
+                    const key = sc.toLowerCase().replace(/\s+/g, " ");
+                    if (!uniqueSchools.has(key)) {
+                        uniqueSchools.set(key, sc);
+                    }
+                }
+            });
+
+            const sortedSchools = Array.from(uniqueSchools.values()).sort((a, b) => a.localeCompare(b, "bn"));
+            document.getElementById("totalSchoolCount").innerText = toBanglaDigits(sortedSchools.length);
+
+            select.innerHTML = `<option value="">-- প্রতিষ্ঠান সিলেক্ট করুন --</option>`;
+            sortedSchools.forEach(schoolName => {
+                const opt = document.createElement("option");
+                opt.value = schoolName;
+                opt.textContent = schoolName;
+                select.appendChild(opt);
+            });
         }
 
         function goToResultCard() {
@@ -259,6 +519,85 @@
 
             sessionStorage.setItem("selectedScholarshipResult", JSON.stringify(payload));
             window.location.href = "result-card.html";
+        }
+
+        function showSchoolResults() {
+            const selectedSchool = document.getElementById("schoolSelect").value;
+            const selectedClass = document.getElementById("schoolClassFilter").value;
+            const errBox = document.getElementById("schoolErrorMsg");
+            const summaryBox = document.getElementById("schoolSummary");
+            const tableContainer = document.getElementById("schoolTableContainer");
+            const tbody = document.getElementById("schoolTableBody");
+
+            errBox.style.display = "none";
+            summaryBox.style.display = "none";
+            tableContainer.style.display = "none";
+            tbody.innerHTML = "";
+
+            if (!selectedSchool) {
+                errBox.innerText = "দয়া করে ড্রপডাউন থেকে একটি প্রতিষ্ঠান নির্বাচন করুন।";
+                errBox.style.display = "block";
+                return;
+            }
+
+            const targetSchoolKey = selectedSchool.toLowerCase().replace(/\s+/g, " ");
+            const targetClassNorm = selectedClass === "ALL" ? null : normalizeClass(selectedClass);
+
+            const matchedRows = resultRows.filter(r => {
+                const rowSchool = getVal(r, ["School", "প্রতিষ্ঠানের নাম", "প্রতিষ্ঠান"]);
+                if (rowSchool.toLowerCase().replace(/\s+/g, " ") !== targetSchoolKey) return false;
+
+                if (targetClassNorm) {
+                    const rowClassNorm = normalizeClass(getVal(r, ["Class", "শ্রেণি", "শ্রেণী"]));
+                    return rowClassNorm === targetClassNorm;
+                }
+                return true;
+            });
+
+            if (matchedRows.length === 0) {
+                errBox.innerText = "এই প্রতিষ্ঠানে নির্বাচিত শ্রেণির কোনো বৃত্তিপ্রাপ্ত ফলাফল পাওয়া যায়নি।";
+                errBox.style.display = "block";
+                return;
+            }
+
+            document.getElementById("summarySchoolName").innerText = selectedSchool;
+            document.getElementById("summarySchoolCount").innerText = `মোট বৃত্তিপ্রাপ্ত: ${toBanglaDigits(matchedRows.length)} জন`;
+            summaryBox.style.display = "flex";
+
+            matchedRows.forEach((r, index) => {
+                const payload = {
+                    name: getVal(r, ["Name", "শিক্ষার্থীর নাম", "নাম"]) || "----",
+                    roll: getVal(r, ["Roll", "বৃত্তি রোল", "রোল"]) || "----",
+                    cls: getVal(r, ["Class", "শ্রেণি", "শ্রেণী"]) || "----",
+                    school: getVal(r, ["School", "প্রতিষ্ঠানের নাম", "প্রতিষ্ঠান"]) || selectedSchool,
+                    scholarship: getVal(r, ["Scholarship", "Grade", "Type", "বৃত্তির ধরন", "ফলাফল", "Status"]) || "বৃত্তিপ্রাপ্ত",
+                    marks: getVal(r, ["Marks", "Total Marks", "প্রাপ্ত নম্বর", "নম্বর"]) || ""
+                };
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${toBanglaDigits(index + 1)}</td>
+                    <td><strong>${payload.roll}</strong></td>
+                    <td>${payload.name}</td>
+                    <td>${payload.cls}</td>
+                    <td><span class="badge-type">${payload.scholarship}</span></td>
+                    <td></td>
+                `;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "btn-mini-card";
+                btn.innerHTML = `<i class="fas fa-id-card"></i> কার্ড`;
+                btn.onclick = function () {
+                    sessionStorage.setItem("selectedScholarshipResult", JSON.stringify(payload));
+                    window.location.href = "result-card.html";
+                };
+                tr.lastElementChild.appendChild(btn);
+
+                tbody.appendChild(tr);
+            });
+
+            tableContainer.style.display = "block";
         }
     </script>
 </body>
