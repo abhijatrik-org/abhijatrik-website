@@ -179,30 +179,6 @@
             line-height: 1.18;
         }
 
-        .merit-box {
-            grid-column: 1 / -1;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 6px 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .merit-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 2.5px 11px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: bold;
-            background: #0f294a;
-            color: #ffffff;
-        }
-
         .scholarship-highlight {
             grid-column: 1 / -1;
             background: #f0fdf4;
@@ -224,6 +200,30 @@
             font-size: 12.5px;
             font-weight: bold;
             background: #15803d;
+            color: #ffffff;
+        }
+
+        .merit-box {
+            grid-column: 1 / -1;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .merit-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2.5px 11px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: bold;
+            background: #0f294a;
             color: #ffffff;
         }
 
@@ -354,16 +354,16 @@
                     <span class="info-value" id="cSchool">----</span>
                 </div>
 
-                <div class="merit-box" id="cMeritRow" style="display: none;">
-                    <span class="info-label" style="margin:0; font-weight:bold; color:#0f294a; font-size:11.5px;">মেধাক্রম</span>
-                    <span class="merit-pill"><i class="fas fa-trophy"></i> <span id="cMerit">----</span></span>
-                </div>
-
                 <div class="scholarship-highlight">
                     <span class="info-label" style="margin:0; font-weight:bold; color:#14532d; font-size:11.5px;">বৃত্তির ধরন</span>
                     <span class="scholarship-tag" id="cScholarship">
                         <i class="fas fa-medal"></i> <span id="cScholarshipText">----</span>
                     </span>
+                </div>
+
+                <div class="merit-box" id="cMeritRow" style="display: none;">
+                    <span class="info-label" style="margin:0; font-weight:bold; color:#0f294a; font-size:11.5px;">মেধাক্রম</span>
+                    <span class="merit-pill"><i class="fas fa-trophy"></i> <span id="cMerit">----</span></span>
                 </div>
 
                 <div class="info-item full-width" id="cMarksRow" style="display: none;">
