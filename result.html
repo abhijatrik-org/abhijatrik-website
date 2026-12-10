@@ -252,7 +252,7 @@
 
             <!-- ২. প্রতিষ্ঠানভিত্তিক ফলাফল অংশ -->
             <div class="section-card">
-                <h3 class="section-heading"><i class="fas fa-school"></i> প্রতিষ্ঠানভিত্তিক ফলাফল (<span id="totalSchoolCount">...</span> টি প্রতিষ্ঠান)</h3>
+                <h3 class="section-heading"><i class="fas fa-school"></i> প্রতিষ্ঠানভিত্তিক ফলাফল</h3>
 
                 <div class="school-filter-row">
                     <div class="form-group">
@@ -329,11 +329,6 @@
             return str.replace(/[০-৯]/g, d => bn.indexOf(d)).trim();
         }
 
-        function toBanglaDigits(num) {
-            const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-            return String(num).replace(/\d/g, d => bn[d]);
-        }
-
         function normalizeClass(val) {
             const v = normalizeDigits(val).toLowerCase().replace(/শ্রেণি|শ্রেণী|class/gi, "").trim();
             if (v === "4" || v.includes("চতুর্থ") || v.includes("four") || v.startsWith("4")) return "4";
@@ -373,7 +368,6 @@
             });
 
             const sortedSchools = Array.from(uniqueSchools.values()).sort((a, b) => a.localeCompare(b, "bn"));
-            document.getElementById("totalSchoolCount").innerText = toBanglaDigits(sortedSchools.length);
 
             select.innerHTML = `<option value="">-- প্রতিষ্ঠান সিলেক্ট করুন --</option>`;
             sortedSchools.forEach(schoolName => {
