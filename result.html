@@ -178,6 +178,30 @@
             font-weight: bold;
             color: #64748b;
         }
+        .omr-link-box {
+            margin-top: 18px;
+            padding: 14px 16px;
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .omr-link-box p {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+        .btn-omr-page {
+            display: inline-block;
+            padding: 10px 18px;
+            background: linear-gradient(90deg, #0f294a 0%, #15803d 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+        }
         .error-msg {
             margin-top: 12px;
             padding: 10px 12px;
@@ -210,7 +234,7 @@
             <div class="header-text">
                 <h1>অভিযাত্রিক সমাজকল্যাণ সংস্থা</h1>
                 <h2>৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ — ফলাফল</h2>
-                <p>ফতেপুর, গোয়াইনঘাট, সিলেট</p>
+                <p>ফতেপুর, গোয়াইনঘাট, সিলেট</p>
             </div>
         </div>
 
@@ -284,6 +308,14 @@
                 <div class="error-msg" id="schoolErrorMsg"></div>
             </div>
 
+            <!-- ৩. OMR পুনঃনিরীক্ষণ আবেদন পেজের লিংক -->
+            <div class="omr-link-box">
+                <p>OMR শিট যাচাই বা পুনঃনিরীক্ষণের জন্য বিস্তারিত নিয়ম ও আবেদন ফরম দেখতে নিচের বাটনে ক্লিক করুন (শেষ তারিখ: ১৫/১২/২০২৬)।</p>
+                <a href="omr-apply.html" class="btn-omr-page">
+                    <i class="fas fa-file-alt"></i> OMR পুনঃনিরীক্ষণ আবেদন পেজে যান
+                </a>
+            </div>
+
             <div class="back-home">
                 <a href="index.html"><i class="fas fa-arrow-left"></i> হোমপেজে ফিরে যান</a>
             </div>
@@ -307,7 +339,7 @@
                 },
                 error: function (err) {
                     console.error("Result CSV error:", err);
-                    document.getElementById("schoolSelect").innerHTML = `<option value="">-- প্রতিষ্ঠান লোড ব্যর্থ হয়েছে --</option>`;
+                    document.getElementById("schoolSelect").innerHTML = `<option value="">-- প্রতিষ্ঠান লোড ব্যর্থ হয়েছে --</option>`;
                 }
             });
         };
@@ -386,17 +418,17 @@
             errorMsg.style.display = "none";
 
             if (!selectedClass) {
-                errorMsg.innerText = "দয়া করে শ্রেণি নির্বাচন করুন।";
+                errorMsg.innerText = "দয়া করে শ্রেণি নির্বাচন করুন।";
                 errorMsg.style.display = "block";
                 return;
             }
             if (!rollQuery) {
-                errorMsg.innerText = "দয়া করে বৃত্তি রোল নম্বর লিখুন।";
+                errorMsg.innerText = "দয়া করে বৃত্তি রোল নম্বর লিখুন।";
                 errorMsg.style.display = "block";
                 return;
             }
             if (!loaded && resultRows.length === 0) {
-                errorMsg.innerText = "তথ্য লোড হচ্ছে... কয়েক সেকেন্ড পর আবার চেষ্টা করুন।";
+                errorMsg.innerText = "তথ্য লোড হচ্ছে... কয়েক সেকেন্ড পর আবার চেষ্টা করুন।";
                 errorMsg.style.display = "block";
                 return;
             }
@@ -409,7 +441,7 @@
             });
 
             if (!match) {
-                errorMsg.innerText = "দুঃখিত! এই শ্রেণি ও বৃত্তি রোলে কোনো বৃত্তিপ্রাপ্ত ফলাফল পাওয়া যায়নি।";
+                errorMsg.innerText = "দুঃখিত! এই শ্রেণি ও বৃত্তি রোলে কোনো বৃত্তিপ্রাপ্ত ফলাফল পাওয়া যায়নি।";
                 errorMsg.style.display = "block";
                 return;
             }
@@ -427,7 +459,7 @@
             errBox.style.display = "none";
 
             if (!selectedSchool) {
-                errBox.innerText = "দয়া করে ড্রপডাউন থেকে একটি প্রতিষ্ঠান নির্বাচন করুন।";
+                errBox.innerText = "দয়া করে ড্রপডাউন থেকে একটি প্রতিষ্ঠান নির্বাচন করুন।";
                 errBox.style.display = "block";
                 return;
             }
