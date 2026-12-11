@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMR পুনঃনিরীক্ষণ ও যাচাই আবেদন - ৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ | অভিযাত্রিক সমাজকল্যাণ সংস্থা</title>
+    <link href="https://fonts.googleapis.com/css2?family=SolaimanLipi&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            background-color: #eef2f6;
+            margin: 0;
+            padding: 16px 12px;
+            color: #0f172a;
+        }
+        .main-wrapper {
+            max-width: 680px;
+            margin: 14px auto;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 28px rgba(15, 41, 74, 0.12);
+            border-top: 5px solid #15803d;
+            overflow: hidden;
+        }
+        .header-title {
+            background: linear-gradient(135deg, #0f294a 0%, #163a63 60%, #14532d 100%);
+            color: #ffffff;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .header-title img {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            border: 2px solid #bbf7d0;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 2px;
+            flex-shrink: 0;
+        }
+        .header-text h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 20px;
+        }
+        .header-text h2 {
+            margin: 2px 0;
+            color: #dcfce7;
+            font-size: 14.5px;
+            font-weight: normal;
+        }
+        .header-text p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 12.5px;
+        }
+        .content-body {
+            padding: 20px;
+        }
+        .info-banner {
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            border-radius: 10px;
+            padding: 13px 15px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #0f172a;
+        }
+        .payment-number-pill {
+            display: inline-block;
+            background: #0f294a;
+            color: #ffffff;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+        }
+        .warning-banner {
+            background: #fef2f2;
+            border: 1.5px solid #fecaca;
+            border-radius: 10px;
+            padding: 11px 14px;
+            margin-bottom: 18px;
+            font-size: 13.8px;
+            line-height: 1.5;
+            color: #991b1b;
+            font-weight: bold;
+        }
+        .form-card {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .form-card h3 {
+            margin: 0 0 14px 0;
+            font-size: 17px;
+            color: #0f294a;
+            border-bottom: 1.5px solid #cbd5e1;
+            padding-bottom: 8px;
+        }
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 600px) {
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #1e293b;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            background: #ffffff;
+            color: #0f172a;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #15803d;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #0f294a 0%, #15803d 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            margin-top: 4px;
+        }
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+        .status-msg {
+            margin-top: 12px;
+            padding: 11px 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            display: none;
+        }
+        .status-success {
+            background: #dcfce7;
+            color: #14532d;
+            border: 1px solid #86efac;
+        }
+        .status-error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .nav-links a {
+            flex: 1;
+            text-align: center;
+            padding: 9px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: bold;
+            background: #f1f5f9;
+            color: #0f294a;
+            border: 1px solid #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="header-title">
+            <img src="logo.jpg.jpeg" alt="Logo" onerror="this.style.display='none'">
+            <div class="header-text">
+                <h1>অভিযাত্রিক সমাজকল্যাণ সংস্থা</h1>
+                <h2>৪র্থ মেধাবৃত্তি পরীক্ষা ২০২৬ — OMR পুনঃনিরীক্ষণ আবেদন</h2>
+                <p>স্থায়ী কার্যালয়: বাংলাবাজার, ফতেপুর, গোয়াইনঘাট, সিলেট</p>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <div class="info-banner">
+                <strong>আবেদনের শেষ তারিখ: ১৫/১২/২০২৬।</strong><br>
+                বিকাশ/নগদ নম্বর <span class="payment-number-pill">01718377229</span>-এ <strong>৫০ টাকা Send Money</strong> করুন। ফরমে অবশ্যই <strong>TrxID</strong> অথবা <strong>যে নম্বর থেকে টাকা পাঠানো হয়েছে সেটি</strong> লিখতে হবে। পুনঃনিরীক্ষণে <strong>নম্বর বৃদ্ধি পেলে ৫০ টাকা ফেরত</strong> দেওয়া হবে। আবেদন শেষে <strong>WhatsApp</strong>-এ কপি অথবা <strong>বাংলাবাজার স্থায়ী কার্যালয়ে</strong> সরাসরি OMR দেখা যাবে।
+            </div>
+
+            <div class="warning-banner">
+                <i class="fas fa-exclamation-circle"></i> সতর্কতা: ১৫/১২/২০২৬-এর পর বা ৫০ টাকা আবেদন ফি না দিলে কোনো আবেদন গ্রহণ করা হবে না।
+            </div>
+
+            <div class="form-card">
+                <h3><i class="fas fa-edit"></i> OMR পুনঃনিরীক্ষণ আবেদন ফরম</h3>
+                <form id="omrForm" onsubmit="submitOmrForm(event)">
+                    <div class="form-group">
+                        <label for="studentName">শিক্ষার্থীর পূর্ণ নাম *</label>
+                        <input type="text" id="studentName" required placeholder="শিক্ষার্থীর নাম লিখুন">
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="studentClass">শ্রেণি *</label>
+                            <select id="studentClass" required>
+                                <option value="">-- শ্রেণি সিলেক্ট করুন --</option>
+                                <option value="৪র্থ">৪র্থ শ্রেণি</option>
+                                <option value="৫ম">৫ম শ্রেণি</option>
+                                <option value="৬ষ্ঠ">৬ষ্ঠ শ্রেণি</option>
+                                <option value="৭ম">৭ম শ্রেণি</option>
+                                <option value="৮ম">৮ম শ্রেণি</option>
+                                <option value="৯ম">৯ম শ্রেণি</option>
+                                <option value="১০ম">১০ম শ্রেণি</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentRoll">বৃত্তি রোল নম্বর *</label>
+                            <input type="text" id="studentRoll" required placeholder="যেমন: 10001">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="schoolName">প্রতিষ্ঠানের নাম *</label>
+                        <input type="text" id="schoolName" required placeholder="শিক্ষার্থীর বিদ্যালয় বা প্রতিষ্ঠানের নাম লিখুন">
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="whatsappNum">সচল WhatsApp নম্বর *</label>
+                            <input type="text" id="whatsappNum" required placeholder="যেমন: 017XXXXXXXX">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="viewMode">OMR দেখার মাধ্যম *</label>
+                            <select id="viewMode" required>
+                                <option value="">-- মাধ্যম নির্বাচন করুন --</option>
+                                <option value="WhatsApp নম্বরে কপি পেতে চাই">WhatsApp নম্বরে কপি পেতে চাই</option>
+                                <option value="বাংলাবাজার স্থায়ী কার্যালয়ে সরাসরি দেখতে চাই">বাংলাবাজার স্থায়ী কার্যালয়ে সরাসরি দেখতে চাই</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentInfo">৫০ টাকা Send Money-এর TrxID বা যে নম্বর থেকে টাকা পাঠানো হয়েছে *</label>
+                        <input type="text" id="paymentInfo" required placeholder="যেমন: TrxID 9B4K2L8P অথবা প্রেরক নম্বর 017XXXXXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="extraNote">অতিরিক্ত তথ্য / মন্তব্য (ঐচ্ছিক)</label>
+                        <input type="text" id="extraNote" placeholder="কোন বিষয়ে বা কী নিয়ে সংশয় আছে তা লিখতে পারেন">
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> আবেদন জমা দিন
+                    </button>
+                </form>
+
+                <div id="statusBox" class="status-msg"></div>
+            </div>
+
+            <div class="nav-links">
+                <a href="result.html"><i class="fas fa-poll"></i> ফলাফল পেজ</a>
+                <a href="index.html"><i class="fas fa-home"></i> হোমপেজ</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxlKEhfzbstoGpZzTp0vlzuOUB1e5201d6HixGStDs9ROzGVoTD_CBvszyXDPhh2ndvIA/exec";
+
+        async function submitOmrForm(e) {
+            e.preventDefault();
+
+            const btn = document.getElementById("submitBtn");
+            const statusBox = document.getElementById("statusBox");
+            statusBox.style.display = "none";
+
+            const paymentVal = document.getElementById("paymentInfo").value.trim();
+            if (!paymentVal) {
+                statusBox.className = "status-msg status-error";
+                statusBox.innerText = "আবেদন ফি (৫০ টাকা) প্রদানের TrxID অথবা প্রেরক নম্বর অবশ্যই দিতে হবে। ফি ছাড়া আবেদন গ্রহণ করা হবে না।";
+                statusBox.style.display = "block";
+                return;
+            }
+
+            const payload = {
+                name: document.getElementById("studentName").value.trim(),
+                cls: document.getElementById("studentClass").value.trim(),
+                roll: document.getElementById("studentRoll").value.trim(),
+                school: document.getElementById("schoolName").value.trim(),
+                whatsapp: document.getElementById("whatsappNum").value.trim(),
+                viewMode: document.getElementById("viewMode").value.trim(),
+                payment: paymentVal,
+                note: document.getElementById("extraNote").value.trim()
+            };
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> জমা হচ্ছে...`;
+
+            try {
+                await fetch(APPS_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+
+                document.getElementById("omrForm").reset();
+                statusBox.className = "status-msg status-success";
+                statusBox.innerText = "আপনার OMR পুনঃনিরীক্ষণ আবেদনটি সফলভাবে জমা হয়েছে। ৫০ টাকা পেমেন্ট যাচাই শেষে নির্ধারিত মাধ্যমে যোগাযোগ করা হবে।";
+                statusBox.style.display = "block";
+            } catch (err) {
+                console.error(err);
+                statusBox.className = "status-msg status-error";
+                statusBox.innerText = "আবেদন জমা দিতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।";
+                statusBox.style.display = "block";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fas fa-paper-plane"></i> আবেদন জমা দিন`;
+            }
+        }
+    </script>
+</body>
+</html>
