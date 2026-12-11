@@ -67,17 +67,25 @@
             background: #f0fdf4;
             border: 1.5px solid #86efac;
             border-radius: 10px;
-            padding: 13px 15px;
+            padding: 14px 16px;
             margin-bottom: 12px;
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.65;
             color: #0f172a;
+        }
+        .info-banner-title {
+            font-weight: bold;
+            font-size: 15px;
+            color: #0f294a;
+            margin-bottom: 6px;
+            display: block;
         }
         .payment-number-pill {
             display: inline-block;
-            background: #0f294a;
-            color: #ffffff;
-            padding: 2px 9px;
+            background: #dcfce7;
+            color: #0f294a;
+            border: 1px solid #15803d;
+            padding: 1px 8px;
             border-radius: 6px;
             font-weight: bold;
             letter-spacing: 0.3px;
@@ -89,7 +97,7 @@
             padding: 11px 14px;
             margin-bottom: 18px;
             font-size: 13.8px;
-            line-height: 1.5;
+            line-height: 1.55;
             color: #991b1b;
             font-weight: bold;
         }
@@ -160,17 +168,12 @@
             cursor: not-allowed;
         }
         .status-msg {
-            margin-top: 12px;
+            margin-top: 14px;
             padding: 11px 13px;
             border-radius: 8px;
             font-size: 14px;
             font-weight: bold;
             display: none;
-        }
-        .status-success {
-            background: #dcfce7;
-            color: #14532d;
-            border: 1px solid #86efac;
         }
         .status-error {
             background: #fef2f2;
@@ -210,12 +213,15 @@
 
         <div class="content-body">
             <div class="info-banner">
-                <strong>আবেদনের শেষ তারিখ: ১৫/১২/২০২৬।</strong><br>
-                বিকাশ/নগদ নম্বর <span class="payment-number-pill">01718377229</span>-এ <strong>৫০ টাকা Send Money</strong> করুন। ফরমে অবশ্যই <strong>TrxID</strong> অথবা <strong>যে নম্বর থেকে টাকা পাঠানো হয়েছে সেটি</strong> লিখতে হবে। পুনঃনিরীক্ষণে <strong>নম্বর বৃদ্ধি পেলে ৫০ টাকা ফেরত</strong> দেওয়া হবে। আবেদন শেষে <strong>WhatsApp</strong>-এ কপি অথবা <strong>বাংলাবাজার স্থায়ী কার্যালয়ে</strong> সরাসরি OMR দেখা যাবে।
+                <span class="info-banner-title">আবেদন ও পুনঃনিরীক্ষণ নির্দেশাবলি</span>
+                • <strong>আবেদনের শেষ সময়সীমা:</strong> ১৫/১২/২০২৬।<br>
+                • <strong>আবেদন ফি ও পেমেন্ট:</strong> নির্ধারিত বিকাশ/নগদ নম্বর <span class="payment-number-pill">01718377229</span>-এ <strong>৫০ (পঞ্চাশ) টাকা Send Money</strong> করতে হবে এবং ফরমে অবশ্যই <strong>Transaction ID (TrxID)</strong> অথবা <strong>প্রেরক নম্বর</strong> উল্লেখ করতে হবে।<br>
+                • <strong>ফি ফেরতের শর্ত:</strong> পুনঃনিরীক্ষণের ফলে কোনো পরীক্ষার্থীর <strong>নম্বর বৃদ্ধি পেলে</strong> পরিশোধিত পুরো <strong>৫০ টাকা ফেরত</strong> প্রদান করা হবে।<br>
+                • <strong>OMR প্রদর্শন ব্যবস্থা:</strong> আবেদন যাচাই শেষে আবেদনকারীর পছন্দের ভিত্তিতে <strong>WhatsApp</strong>-এর মাধ্যমে ডিজিটাল কপি পাঠানো হবে অথবা <strong>বাংলাবাজারস্থ স্থায়ী কার্যালয়ে</strong> সশরীরে মূল OMR শিট প্রদর্শনের ব্যবস্থা করা হবে।
             </div>
 
             <div class="warning-banner">
-                <i class="fas fa-exclamation-circle"></i> সতর্কতা: ১৫/১২/২০২৬-এর পর বা ৫০ টাকা আবেদন ফি না দিলে কোনো আবেদন গ্রহণ করা হবে না।
+                <i class="fas fa-exclamation-circle"></i> বিশেষ বিজ্ঞপ্তি: ১৫/১২/২০২৬ তারিখের পর প্রাপ্ত কোনো আবেদন গ্রহণযোগ্য হবে না। এছাড়া ৫০ টাকা আবেদন ফি পরিশোধ ও সঠিক TrxID/প্রেরক নম্বর ছাড়া আবেদন বাতিল বলে গণ্য হবে।
             </div>
 
             <div class="form-card">
@@ -262,8 +268,8 @@
                             <label for="viewMode">OMR দেখার মাধ্যম *</label>
                             <select id="viewMode" required>
                                 <option value="">-- মাধ্যম নির্বাচন করুন --</option>
-                                <option value="WhatsApp নম্বরে কপি পেতে চাই">WhatsApp নম্বরে কপি পেতে চাই</option>
-                                <option value="বাংলাবাজার স্থায়ী কার্যালয়ে সরাসরি দেখতে চাই">বাংলাবাজার স্থায়ী কার্যালয়ে সরাসরি দেখতে চাই</option>
+                                <option value="WhatsApp-এর মাধ্যমে ডিজিটাল কপি">WhatsApp-এর মাধ্যমে ডিজিটাল কপি</option>
+                                <option value="বাংলাবাজার স্থায়ী কার্যালয়ে সশরীরে উপস্থিত হয়ে">বাংলাবাজার স্থায়ী কার্যালয়ে সশরীরে উপস্থিত হয়ে</option>
                             </select>
                         </div>
                     </div>
@@ -323,7 +329,7 @@
             };
 
             btn.disabled = true;
-            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> জমা হচ্ছে...`;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> আবেদন প্রক্রিয়াকরণ হচ্ছে...`;
 
             try {
                 await fetch(APPS_SCRIPT_URL, {
@@ -333,16 +339,13 @@
                     body: JSON.stringify(payload)
                 });
 
-                document.getElementById("omrForm").reset();
-                statusBox.className = "status-msg status-success";
-                statusBox.innerText = "আপনার OMR পুনঃনিরীক্ষণ আবেদনটি সফলভাবে জমা হয়েছে। ৫০ টাকা পেমেন্ট যাচাই শেষে নির্ধারিত মাধ্যমে যোগাযোগ করা হবে।";
-                statusBox.style.display = "block";
+                sessionStorage.setItem("lastOmrSubmission", JSON.stringify(payload));
+                window.location.href = "omr-submitted.html";
             } catch (err) {
                 console.error(err);
                 statusBox.className = "status-msg status-error";
-                statusBox.innerText = "আবেদন জমা দিতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।";
+                statusBox.innerText = "আবেদন জমা দিতে সাময়িক কারিগরি সমস্যা হয়েছে। অনুগ্রহ করে ইন্টারনেট সংযোগ যাচাই করে পুনরায় চেষ্টা করুন।";
                 statusBox.style.display = "block";
-            } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i class="fas fa-paper-plane"></i> আবেদন জমা দিন`;
             }
